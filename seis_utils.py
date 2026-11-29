@@ -1,33 +1,78 @@
 """Shared helpers: catalog loading, depth classes, Mc, b-values, event matching and duplicate flags."""
 import argparse
+import json
 import os
 
 import numpy as np
 import pandas as pd
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
-USGS_CSV = os.path.join(DATA, "usgs_himachal_kashmir_M3plus_1970-2026.csv")
+from region import (BOX, DATA, DEEP_MAX, DEEP_MIN, EXCLUDE, HERE, NAME as REGION, RESULTS, SOLVED_DEPTH_TYPES,  # noqa: E402
+                    USGS_FILE, excluded)
+from region import CATALOG_END as _END, CATALOG_START as _START  # noqa: E402
+
+USGS_CSV = USGS_FILE
 DEPTH_TYPES = os.path.join(DATA, "usgs_depth_type.csv")
 COMBINED_CSV = os.path.join(DATA, "combined_usgs_isc_catalog.csv")
 
-BOX = dict(lat=(31.0, 35.0), lon=(74.0, 79.5))
-CATALOG_START = pd.Timestamp("1970-01-01")
-CATALOG_END = pd.Timestamp("2026-11-15")
-SOLVED_DEPTH = ("from location", "constrained by depth phases")
-DEEP_MIN, DEEP_MAX = 40.0, 150.0
+# Tunable analysis settings. The defaults are the values used for the himachal region. A region can override
+# them with results/<region>/params.json, written by analysis.tune_parameters from that region's own data.
+_DEFAULT_PARAMS = dict(mc_cut=4.4, start_year=1990, eps_km=30.0, min_events=4,
+                       eps_grid=[15, 20, 30, 45], min_grid=[3, 4, 5, 6],
+                       cutoff_grid=[4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8], mc_window=50, mc_step=10)
+
+
+def _load_params():
+    params = dict(_DEFAULT_PARAMS)
+    path = os.path.join(RESULTS, "params.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            params.update(json.load(f)["values"])
+    return params
+
+
+PARAMS = _load_params()
+
+CATALOG_START = pd.Timestamp(_START)
+CATALOG_END = pd.Timestamp(_END)
+SOLVED_DEPTH = SOLVED_DEPTH_TYPES      # depth-type flags of a determined depth (regions/<name>.json)
 EARTH_R = 6371.0
 
 CLUSTER_POLY = [(75.50, 33.60), (76.10, 33.60), (76.50, 32.95),
-                (76.50, 32.75), (75.90, 32.75), (75.50, 33.20)]
+                (76.50, 32.75), (75.90, 32.75), (75.50, 33.20)]   # hand-drawn Kishtwar band (himachal region only)
+
+
+def _load_cluster_polys():
+    """Cluster outlines used by the per-cluster analyses. himachal: the hand-drawn Kishtwar band.
+    Other regions: the DBSCAN outlines written by analysis.define_clusters (empty until that step has run)."""
+    if REGION == "himachal":
+        return [CLUSTER_POLY]
+    path = os.path.join(RESULTS, "clusters", "cluster_outlines.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [[tuple(v) for v in poly] for poly in json.load(f)["polygons"]]
+
+
+CLUSTER_LABEL = "Kishtwar outline" if REGION == "himachal" else "DBSCAN cluster outlines"
+CLUSTER_POLYS = _load_cluster_polys()
+
+
+def in_cluster(xy):
+    """Boolean array: which (lon, lat) rows lie inside any cluster outline."""
+    from matplotlib.path import Path
+    xy = np.asarray(xy, dtype=float).reshape(-1, 2)
+    inside = np.zeros(len(xy), dtype=bool)
+    for poly in CLUSTER_POLYS:
+        inside |= Path(poly).contains_points(xy)
+    return inside
 
 DUP_MAX_S, DUP_MAX_KM = 60.0, 50.0
 
 LONG_CLASS = {
-    "intermediate": "intermediate (40 <= depth - error, depth + error <= 150 km)",
-    "shallow": "shallow (depth + error < 40 km)",
-    "uncertain": "uncertain (error bar crosses 40 or 150 km, or no error)",
-    "deep": "deep (depth - error > 150 km)",
+    "intermediate": f"intermediate ({DEEP_MIN:g} <= depth - error, depth + error <= {DEEP_MAX:g} km)",
+    "shallow": f"shallow (depth + error < {DEEP_MIN:g} km)",
+    "uncertain": f"uncertain (error bar crosses {DEEP_MIN:g} or {DEEP_MAX:g} km, or no error)",
+    "deep": f"deep (depth - error > {DEEP_MAX:g} km)",
 }
 MAGTYPE_NORM = {"mb": "mb", "ml": "ML", "md": "MD", "ms": "Ms", "mw": "Mw", "mww": "Mw", "mwc": "Mw",
                 "mwb": "Mw", "mwr": "Mw", "mi": "Mi", "mpv": "mpv"}
@@ -48,12 +93,22 @@ def parse_args(description="", argv=None):
     return a
 
 
+def report_periods(start_year, last_year=None):
+    """[(first, last)] reporting periods: from start_year to the end of its decade, then by decade to the catalog end."""
+    last_year = last_year or (CATALOG_END - pd.Timedelta(days=1)).year
+    out, a = [], int(start_year)
+    while a <= last_year:
+        b = min(a // 10 * 10 + 9, last_year)
+        out.append((a, b)); a = b + 1
+    return out
+
+
 def results_base(args):
     """Folder that holds this catalog's case folders."""
     if args.catalog == "usgs":
-        return os.path.join(HERE, "results")
+        return RESULTS
     name = "combined_usgs_isc_nodup" if args.drop_duplicates else "combined_usgs_isc"
-    return os.path.join(HERE, "results", name)
+    return os.path.join(RESULTS, name)
 
 
 def case_name(args):
@@ -98,6 +153,10 @@ def load_catalog(catalog="usgs", include_fixed=False, start_year=None, drop_dupl
     df = df[df.latitude.between(*box["lat"]) & df.longitude.between(*box["lon"]) & df.mag.notna()
             & (df.time >= CATALOG_START) & (df.time < CATALOG_END)]
     info["in_box_with_mag"] = len(df)
+    if box is BOX and EXCLUDE:                       # e.g. the Indo-Burman corner of the himalaya region
+        cut = excluded(df.latitude, df.longitude)
+        info["removed_by_exclusion"] = int(cut.sum())
+        df = df[~cut]
     if start_year is not None:
         df = df[df.time.dt.year >= start_year]
     info["after_start_year"] = len(df)
