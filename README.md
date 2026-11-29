@@ -2,6 +2,13 @@
 
 IIT Roorkee group assignment (topic 4). We reproduce the catalog analysis of **Michailos, Carpenter & Hetényi (2021)**, *Spatio-Temporal Evolution of Intermediate-Depth Seismicity Beneath the Himalayas*, Front. Earth Sci. 9:742700, with their code ([kemichai/Him_ides](https://github.com/kemichai/Him_ides)). We then apply it to the Himachal–Kashmir Himalaya (31–35°N, 74–79.5°E) using the open **USGS ComCat** and **ISC Bulletin** catalogs.
 
+> **Submission documents:** the whole-Himalaya and Northeast Japan work is summarised in
+> [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md), with details in
+> [`results/himalaya/HIMALAYA_REPORT.md`](results/himalaya/HIMALAYA_REPORT.md) and
+> [`results/japan/JAPAN_REPORT.md`](results/japan/JAPAN_REPORT.md). PDF, Word and slide files are in
+> `docs/submission/`; start with [`docs/SUBMISSION_GUIDE.md`](docs/SUBMISSION_GUIDE.md).
+> The rest of this README describes the earlier Himachal–Kashmir analysis.
+
 **Question:** do intermediate-depth earthquakes (40–150 km) here cluster in space, change in rate, occur in sequences or migrate? And how much do the catalogs limit the answer?
 
 ## Quick start
@@ -11,7 +18,7 @@ Python 3.12 is required.
 ```bash
 uv venv --python 3.12 .venv            # or: python3.12 -m venv .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python -m pytest -q tests     # 67 passed, 2 expected failures
+.venv/bin/python -m pytest -q tests     # 78 passed, 2 expected failures (default region)
 .venv/bin/python run_all.py --baseline  # rebuild everything (~1 min, offline)
 ```
 
