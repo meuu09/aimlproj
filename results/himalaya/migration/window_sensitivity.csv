@@ -1,0 +1,361 @@
+catalog,case,population,days,km,n_events,n_candidates,n_after_overlap_rule
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,10,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,20,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,30,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,50,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,10,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,20,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,30,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,50,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,10,166,0,0
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,20,166,1,1
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,30,166,2,2
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,50,166,3,3
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,10,166,2,2
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,20,166,4,3
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,30,166,6,4
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,50,166,7,4
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,10,166,2,2
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,20,166,4,3
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,30,166,6,4
+usgs,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,50,166,7,3
+usgs,excluding_fixed,"region, intermediate",5,10,216,0,0
+usgs,excluding_fixed,"region, intermediate",5,20,216,0,0
+usgs,excluding_fixed,"region, intermediate",5,30,216,0,0
+usgs,excluding_fixed,"region, intermediate",5,50,216,0,0
+usgs,excluding_fixed,"region, intermediate",10,10,216,0,0
+usgs,excluding_fixed,"region, intermediate",10,20,216,0,0
+usgs,excluding_fixed,"region, intermediate",10,30,216,0,0
+usgs,excluding_fixed,"region, intermediate",10,50,216,0,0
+usgs,excluding_fixed,"region, intermediate",20,10,216,0,0
+usgs,excluding_fixed,"region, intermediate",20,20,216,1,1
+usgs,excluding_fixed,"region, intermediate",20,30,216,2,2
+usgs,excluding_fixed,"region, intermediate",20,50,216,3,3
+usgs,excluding_fixed,"region, intermediate",30,10,216,2,2
+usgs,excluding_fixed,"region, intermediate",30,20,216,4,3
+usgs,excluding_fixed,"region, intermediate",30,30,216,6,4
+usgs,excluding_fixed,"region, intermediate",30,50,216,7,4
+usgs,excluding_fixed,"region, intermediate",60,10,216,2,2
+usgs,excluding_fixed,"region, intermediate",60,20,216,4,3
+usgs,excluding_fixed,"region, intermediate",60,30,216,6,4
+usgs,excluding_fixed,"region, intermediate",60,50,216,7,3
+usgs,excluding_fixed,"region, all depth classes",5,10,1249,14,10
+usgs,excluding_fixed,"region, all depth classes",5,20,1249,45,23
+usgs,excluding_fixed,"region, all depth classes",5,30,1249,65,30
+usgs,excluding_fixed,"region, all depth classes",5,50,1249,80,31
+usgs,excluding_fixed,"region, all depth classes",10,10,1249,21,16
+usgs,excluding_fixed,"region, all depth classes",10,20,1249,56,30
+usgs,excluding_fixed,"region, all depth classes",10,30,1249,78,35
+usgs,excluding_fixed,"region, all depth classes",10,50,1249,95,39
+usgs,excluding_fixed,"region, all depth classes",20,10,1249,26,18
+usgs,excluding_fixed,"region, all depth classes",20,20,1249,72,42
+usgs,excluding_fixed,"region, all depth classes",20,30,1249,98,40
+usgs,excluding_fixed,"region, all depth classes",20,50,1249,118,48
+usgs,excluding_fixed,"region, all depth classes",30,10,1249,34,25
+usgs,excluding_fixed,"region, all depth classes",30,20,1249,82,46
+usgs,excluding_fixed,"region, all depth classes",30,30,1249,113,45
+usgs,excluding_fixed,"region, all depth classes",30,50,1249,140,58
+usgs,excluding_fixed,"region, all depth classes",60,10,1249,41,32
+usgs,excluding_fixed,"region, all depth classes",60,20,1249,92,53
+usgs,excluding_fixed,"region, all depth classes",60,30,1249,127,52
+usgs,excluding_fixed,"region, all depth classes",60,50,1249,170,72
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",5,10,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",5,20,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",5,30,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",5,50,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",10,10,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",10,20,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",10,30,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",10,50,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",20,10,264,0,0
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",20,20,264,2,2
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",20,30,264,3,3
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",20,50,264,4,4
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",30,10,264,2,2
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",30,20,264,5,4
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",30,30,264,8,6
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",30,50,264,9,6
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",60,10,264,2,2
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",60,20,264,5,4
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",60,30,264,9,6
+usgs,including_fixed,"DBSCAN cluster outlines, intermediate",60,50,264,11,6
+usgs,including_fixed,"region, intermediate",5,10,374,0,0
+usgs,including_fixed,"region, intermediate",5,20,374,0,0
+usgs,including_fixed,"region, intermediate",5,30,374,0,0
+usgs,including_fixed,"region, intermediate",5,50,374,0,0
+usgs,including_fixed,"region, intermediate",10,10,374,0,0
+usgs,including_fixed,"region, intermediate",10,20,374,0,0
+usgs,including_fixed,"region, intermediate",10,30,374,0,0
+usgs,including_fixed,"region, intermediate",10,50,374,0,0
+usgs,including_fixed,"region, intermediate",20,10,374,0,0
+usgs,including_fixed,"region, intermediate",20,20,374,2,2
+usgs,including_fixed,"region, intermediate",20,30,374,3,3
+usgs,including_fixed,"region, intermediate",20,50,374,4,4
+usgs,including_fixed,"region, intermediate",30,10,374,2,2
+usgs,including_fixed,"region, intermediate",30,20,374,5,4
+usgs,including_fixed,"region, intermediate",30,30,374,8,6
+usgs,including_fixed,"region, intermediate",30,50,374,9,6
+usgs,including_fixed,"region, intermediate",60,10,374,2,2
+usgs,including_fixed,"region, intermediate",60,20,374,6,5
+usgs,including_fixed,"region, intermediate",60,30,374,10,7
+usgs,including_fixed,"region, intermediate",60,50,374,12,7
+usgs,including_fixed,"region, all depth classes",5,10,6862,955,688
+usgs,including_fixed,"region, all depth classes",5,20,6862,1581,980
+usgs,including_fixed,"region, all depth classes",5,30,6862,1864,1055
+usgs,including_fixed,"region, all depth classes",5,50,6862,2090,918
+usgs,including_fixed,"region, all depth classes",10,10,6862,1109,782
+usgs,including_fixed,"region, all depth classes",10,20,6862,1788,1111
+usgs,including_fixed,"region, all depth classes",10,30,6862,2097,1116
+usgs,including_fixed,"region, all depth classes",10,50,6862,2341,960
+usgs,including_fixed,"region, all depth classes",20,10,6862,1275,897
+usgs,including_fixed,"region, all depth classes",20,20,6862,1972,1203
+usgs,including_fixed,"region, all depth classes",20,30,6862,2298,1199
+usgs,including_fixed,"region, all depth classes",20,50,6862,2575,1020
+usgs,including_fixed,"region, all depth classes",30,10,6862,1364,942
+usgs,including_fixed,"region, all depth classes",30,20,6862,2087,1205
+usgs,including_fixed,"region, all depth classes",30,30,6862,2414,1172
+usgs,including_fixed,"region, all depth classes",30,50,6862,2706,1040
+usgs,including_fixed,"region, all depth classes",60,10,6862,1495,998
+usgs,including_fixed,"region, all depth classes",60,20,6862,2252,1301
+usgs,including_fixed,"region, all depth classes",60,30,6862,2604,1241
+usgs,including_fixed,"region, all depth classes",60,50,6862,2952,1089
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,10,379,0,0
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,20,379,0,0
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,30,379,0,0
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,50,379,0,0
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,10,379,0,0
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,20,379,0,0
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,30,379,1,1
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,50,379,1,1
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,10,379,0,0
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,20,379,2,2
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,30,379,4,4
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,50,379,5,5
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,10,379,2,2
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,20,379,6,5
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,30,379,9,7
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,50,379,10,7
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,10,379,2,2
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,20,379,7,5
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,30,379,11,6
+combined,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,50,379,15,8
+combined,excluding_fixed,"region, intermediate",5,10,518,0,0
+combined,excluding_fixed,"region, intermediate",5,20,518,0,0
+combined,excluding_fixed,"region, intermediate",5,30,518,0,0
+combined,excluding_fixed,"region, intermediate",5,50,518,0,0
+combined,excluding_fixed,"region, intermediate",10,10,518,0,0
+combined,excluding_fixed,"region, intermediate",10,20,518,0,0
+combined,excluding_fixed,"region, intermediate",10,30,518,1,1
+combined,excluding_fixed,"region, intermediate",10,50,518,1,1
+combined,excluding_fixed,"region, intermediate",20,10,518,0,0
+combined,excluding_fixed,"region, intermediate",20,20,518,2,2
+combined,excluding_fixed,"region, intermediate",20,30,518,4,4
+combined,excluding_fixed,"region, intermediate",20,50,518,6,6
+combined,excluding_fixed,"region, intermediate",30,10,518,2,2
+combined,excluding_fixed,"region, intermediate",30,20,518,6,5
+combined,excluding_fixed,"region, intermediate",30,30,518,9,7
+combined,excluding_fixed,"region, intermediate",30,50,518,11,8
+combined,excluding_fixed,"region, intermediate",60,10,518,2,2
+combined,excluding_fixed,"region, intermediate",60,20,518,8,6
+combined,excluding_fixed,"region, intermediate",60,30,518,12,7
+combined,excluding_fixed,"region, intermediate",60,50,518,17,10
+combined,excluding_fixed,"region, all depth classes",5,10,5920,248,182
+combined,excluding_fixed,"region, all depth classes",5,20,5920,574,317
+combined,excluding_fixed,"region, all depth classes",5,30,5920,712,334
+combined,excluding_fixed,"region, all depth classes",5,50,5920,873,367
+combined,excluding_fixed,"region, all depth classes",10,10,5920,314,233
+combined,excluding_fixed,"region, all depth classes",10,20,5920,664,389
+combined,excluding_fixed,"region, all depth classes",10,30,5920,835,421
+combined,excluding_fixed,"region, all depth classes",10,50,5920,1058,472
+combined,excluding_fixed,"region, all depth classes",20,10,5920,386,272
+combined,excluding_fixed,"region, all depth classes",20,20,5920,795,451
+combined,excluding_fixed,"region, all depth classes",20,30,5920,1023,493
+combined,excluding_fixed,"region, all depth classes",20,50,5920,1348,616
+combined,excluding_fixed,"region, all depth classes",30,10,5920,439,313
+combined,excluding_fixed,"region, all depth classes",30,20,5920,889,490
+combined,excluding_fixed,"region, all depth classes",30,30,5920,1154,556
+combined,excluding_fixed,"region, all depth classes",30,50,5920,1538,714
+combined,excluding_fixed,"region, all depth classes",60,10,5920,512,356
+combined,excluding_fixed,"region, all depth classes",60,20,5920,1053,569
+combined,excluding_fixed,"region, all depth classes",60,30,5920,1387,681
+combined,excluding_fixed,"region, all depth classes",60,50,5920,1945,934
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",5,10,392,0,0
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",5,20,392,0,0
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",5,30,392,0,0
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",5,50,392,0,0
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",10,10,392,0,0
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",10,20,392,0,0
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",10,30,392,1,1
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",10,50,392,1,1
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",20,10,392,0,0
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",20,20,392,2,2
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",20,30,392,4,4
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",20,50,392,5,5
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",30,10,392,2,2
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",30,20,392,6,5
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",30,30,392,9,7
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",30,50,392,10,7
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",60,10,392,2,2
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",60,20,392,7,5
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",60,30,392,11,6
+combined,including_fixed,"DBSCAN cluster outlines, intermediate",60,50,392,16,9
+combined,including_fixed,"region, intermediate",5,10,540,0,0
+combined,including_fixed,"region, intermediate",5,20,540,0,0
+combined,including_fixed,"region, intermediate",5,30,540,0,0
+combined,including_fixed,"region, intermediate",5,50,540,0,0
+combined,including_fixed,"region, intermediate",10,10,540,0,0
+combined,including_fixed,"region, intermediate",10,20,540,0,0
+combined,including_fixed,"region, intermediate",10,30,540,1,1
+combined,including_fixed,"region, intermediate",10,50,540,1,1
+combined,including_fixed,"region, intermediate",20,10,540,0,0
+combined,including_fixed,"region, intermediate",20,20,540,2,2
+combined,including_fixed,"region, intermediate",20,30,540,4,4
+combined,including_fixed,"region, intermediate",20,50,540,6,6
+combined,including_fixed,"region, intermediate",30,10,540,2,2
+combined,including_fixed,"region, intermediate",30,20,540,6,5
+combined,including_fixed,"region, intermediate",30,30,540,9,7
+combined,including_fixed,"region, intermediate",30,50,540,11,8
+combined,including_fixed,"region, intermediate",60,10,540,2,2
+combined,including_fixed,"region, intermediate",60,20,540,8,6
+combined,including_fixed,"region, intermediate",60,30,540,12,7
+combined,including_fixed,"region, intermediate",60,50,540,18,11
+combined,including_fixed,"region, all depth classes",5,10,20343,1754,1283
+combined,including_fixed,"region, all depth classes",5,20,20343,3500,2439
+combined,including_fixed,"region, all depth classes",5,30,20343,4503,2914
+combined,including_fixed,"region, all depth classes",5,50,20343,5624,3104
+combined,including_fixed,"region, all depth classes",10,10,20343,2069,1486
+combined,including_fixed,"region, all depth classes",10,20,20343,4034,2810
+combined,including_fixed,"region, all depth classes",10,30,20343,5200,3361
+combined,including_fixed,"region, all depth classes",10,50,20343,6531,3537
+combined,including_fixed,"region, all depth classes",20,10,20343,2446,1719
+combined,including_fixed,"region, all depth classes",20,20,20343,4645,3156
+combined,including_fixed,"region, all depth classes",20,30,20343,5980,3769
+combined,including_fixed,"region, all depth classes",20,50,20343,7666,4122
+combined,including_fixed,"region, all depth classes",30,10,20343,2667,1862
+combined,including_fixed,"region, all depth classes",30,20,20343,5009,3350
+combined,including_fixed,"region, all depth classes",30,30,20343,6492,4037
+combined,including_fixed,"region, all depth classes",30,50,20343,8430,4563
+combined,including_fixed,"region, all depth classes",60,10,20343,3030,2084
+combined,including_fixed,"region, all depth classes",60,20,20343,5718,3776
+combined,including_fixed,"region, all depth classes",60,30,20343,7474,4639
+combined,including_fixed,"region, all depth classes",60,50,20343,9987,5509
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,10,379,0,0
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,20,379,0,0
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,30,379,0,0
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",5,50,379,0,0
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,10,379,0,0
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,20,379,0,0
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,30,379,1,1
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",10,50,379,1,1
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,10,379,0,0
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,20,379,2,2
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,30,379,4,4
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",20,50,379,5,5
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,10,379,2,2
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,20,379,6,5
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,30,379,9,7
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",30,50,379,10,7
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,10,379,2,2
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,20,379,7,5
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,30,379,11,6
+combined_nodup,excluding_fixed,"DBSCAN cluster outlines, intermediate",60,50,379,15,8
+combined_nodup,excluding_fixed,"region, intermediate",5,10,517,0,0
+combined_nodup,excluding_fixed,"region, intermediate",5,20,517,0,0
+combined_nodup,excluding_fixed,"region, intermediate",5,30,517,0,0
+combined_nodup,excluding_fixed,"region, intermediate",5,50,517,0,0
+combined_nodup,excluding_fixed,"region, intermediate",10,10,517,0,0
+combined_nodup,excluding_fixed,"region, intermediate",10,20,517,0,0
+combined_nodup,excluding_fixed,"region, intermediate",10,30,517,1,1
+combined_nodup,excluding_fixed,"region, intermediate",10,50,517,1,1
+combined_nodup,excluding_fixed,"region, intermediate",20,10,517,0,0
+combined_nodup,excluding_fixed,"region, intermediate",20,20,517,2,2
+combined_nodup,excluding_fixed,"region, intermediate",20,30,517,4,4
+combined_nodup,excluding_fixed,"region, intermediate",20,50,517,6,6
+combined_nodup,excluding_fixed,"region, intermediate",30,10,517,2,2
+combined_nodup,excluding_fixed,"region, intermediate",30,20,517,6,5
+combined_nodup,excluding_fixed,"region, intermediate",30,30,517,9,7
+combined_nodup,excluding_fixed,"region, intermediate",30,50,517,11,8
+combined_nodup,excluding_fixed,"region, intermediate",60,10,517,2,2
+combined_nodup,excluding_fixed,"region, intermediate",60,20,517,8,6
+combined_nodup,excluding_fixed,"region, intermediate",60,30,517,12,7
+combined_nodup,excluding_fixed,"region, intermediate",60,50,517,17,10
+combined_nodup,excluding_fixed,"region, all depth classes",5,10,5913,244,179
+combined_nodup,excluding_fixed,"region, all depth classes",5,20,5913,570,316
+combined_nodup,excluding_fixed,"region, all depth classes",5,30,5913,707,332
+combined_nodup,excluding_fixed,"region, all depth classes",5,50,5913,868,367
+combined_nodup,excluding_fixed,"region, all depth classes",10,10,5913,310,230
+combined_nodup,excluding_fixed,"region, all depth classes",10,20,5913,660,388
+combined_nodup,excluding_fixed,"region, all depth classes",10,30,5913,830,419
+combined_nodup,excluding_fixed,"region, all depth classes",10,50,5913,1053,472
+combined_nodup,excluding_fixed,"region, all depth classes",20,10,5913,383,270
+combined_nodup,excluding_fixed,"region, all depth classes",20,20,5913,791,451
+combined_nodup,excluding_fixed,"region, all depth classes",20,30,5913,1018,492
+combined_nodup,excluding_fixed,"region, all depth classes",20,50,5913,1343,616
+combined_nodup,excluding_fixed,"region, all depth classes",30,10,5913,435,311
+combined_nodup,excluding_fixed,"region, all depth classes",30,20,5913,885,490
+combined_nodup,excluding_fixed,"region, all depth classes",30,30,5913,1149,555
+combined_nodup,excluding_fixed,"region, all depth classes",30,50,5913,1533,714
+combined_nodup,excluding_fixed,"region, all depth classes",60,10,5913,507,354
+combined_nodup,excluding_fixed,"region, all depth classes",60,20,5913,1048,568
+combined_nodup,excluding_fixed,"region, all depth classes",60,30,5913,1381,681
+combined_nodup,excluding_fixed,"region, all depth classes",60,50,5913,1940,934
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",5,10,392,0,0
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",5,20,392,0,0
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",5,30,392,0,0
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",5,50,392,0,0
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",10,10,392,0,0
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",10,20,392,0,0
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",10,30,392,1,1
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",10,50,392,1,1
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",20,10,392,0,0
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",20,20,392,2,2
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",20,30,392,4,4
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",20,50,392,5,5
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",30,10,392,2,2
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",30,20,392,6,5
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",30,30,392,9,7
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",30,50,392,10,7
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",60,10,392,2,2
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",60,20,392,7,5
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",60,30,392,11,6
+combined_nodup,including_fixed,"DBSCAN cluster outlines, intermediate",60,50,392,16,9
+combined_nodup,including_fixed,"region, intermediate",5,10,539,0,0
+combined_nodup,including_fixed,"region, intermediate",5,20,539,0,0
+combined_nodup,including_fixed,"region, intermediate",5,30,539,0,0
+combined_nodup,including_fixed,"region, intermediate",5,50,539,0,0
+combined_nodup,including_fixed,"region, intermediate",10,10,539,0,0
+combined_nodup,including_fixed,"region, intermediate",10,20,539,0,0
+combined_nodup,including_fixed,"region, intermediate",10,30,539,1,1
+combined_nodup,including_fixed,"region, intermediate",10,50,539,1,1
+combined_nodup,including_fixed,"region, intermediate",20,10,539,0,0
+combined_nodup,including_fixed,"region, intermediate",20,20,539,2,2
+combined_nodup,including_fixed,"region, intermediate",20,30,539,4,4
+combined_nodup,including_fixed,"region, intermediate",20,50,539,6,6
+combined_nodup,including_fixed,"region, intermediate",30,10,539,2,2
+combined_nodup,including_fixed,"region, intermediate",30,20,539,6,5
+combined_nodup,including_fixed,"region, intermediate",30,30,539,9,7
+combined_nodup,including_fixed,"region, intermediate",30,50,539,11,8
+combined_nodup,including_fixed,"region, intermediate",60,10,539,2,2
+combined_nodup,including_fixed,"region, intermediate",60,20,539,8,6
+combined_nodup,including_fixed,"region, intermediate",60,30,539,12,7
+combined_nodup,including_fixed,"region, intermediate",60,50,539,18,11
+combined_nodup,including_fixed,"region, all depth classes",5,10,20223,1696,1245
+combined_nodup,including_fixed,"region, all depth classes",5,20,20223,3418,2387
+combined_nodup,including_fixed,"region, all depth classes",5,30,20223,4408,2853
+combined_nodup,including_fixed,"region, all depth classes",5,50,20223,5523,3067
+combined_nodup,including_fixed,"region, all depth classes",10,10,20223,2009,1454
+combined_nodup,including_fixed,"region, all depth classes",10,20,20223,3946,2759
+combined_nodup,including_fixed,"region, all depth classes",10,30,20223,5100,3305
+combined_nodup,including_fixed,"region, all depth classes",10,50,20223,6427,3491
+combined_nodup,including_fixed,"region, all depth classes",20,10,20223,2384,1681
+combined_nodup,including_fixed,"region, all depth classes",20,20,20223,4554,3091
+combined_nodup,including_fixed,"region, all depth classes",20,30,20223,5881,3709
+combined_nodup,including_fixed,"region, all depth classes",20,50,20223,7560,4072
+combined_nodup,including_fixed,"region, all depth classes",30,10,20223,2602,1821
+combined_nodup,including_fixed,"region, all depth classes",30,20,20223,4917,3284
+combined_nodup,including_fixed,"region, all depth classes",30,30,20223,6392,3976
+combined_nodup,including_fixed,"region, all depth classes",30,50,20223,8324,4513
+combined_nodup,including_fixed,"region, all depth classes",60,10,20223,2962,2046
+combined_nodup,including_fixed,"region, all depth classes",60,20,20223,5625,3710
+combined_nodup,including_fixed,"region, all depth classes",60,30,20223,7368,4576
+combined_nodup,including_fixed,"region, all depth classes",60,50,20223,9879,5454
