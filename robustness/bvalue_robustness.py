@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
 
-from seis_utils import (PARAMS, CLUSTER_POLY, CLUSTER_LABEL, CLUSTER_POLYS, in_cluster, HERE, b_bootstrap, b_lsq, b_mle, b_shi_bolt_sigma, load_catalog)
+from seis_utils import (ANALYSIS_END, PARAMS, CLUSTER_POLY, CLUSTER_LABEL, CLUSTER_POLYS, in_cluster, HERE, b_bootstrap, b_lsq, b_mle, b_shi_bolt_sigma, load_catalog)
 
 from region import RESULTS  # noqa: E402
 OUT = os.path.join(RESULTS, "robustness")
@@ -43,6 +43,7 @@ def main():
                             ("combined_nodup", "combined", True)):
         for inc in (False, True):
             df, _ = load_catalog(src, inc, START_YEAR, nodup, verbose=False)
+            df = df[df.time < ANALYSIS_END]
             case = "including_fixed" if inc else "excluding_fixed"
             for gname, g in groups(df).items():
                 for mags_used, sub in (("all types", g), ("mb only", g[g.magType_norm == "mb"])):

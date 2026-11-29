@@ -7,8 +7,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from seis_utils import (PARAMS, report_periods, CATALOG_END, HERE, SOLVED_DEPTH, b_mle, b_reliability, cv_poisson_test, dispersion_index,
-                        load_catalog, max_curv_eqcorrscan, poisson_ci)
+from seis_utils import (PARAMS, report_periods, ANALYSIS_END, HERE, SOLVED_DEPTH, b_mle, b_reliability, cv_poisson_test, dispersion_index,
+                        load_catalog, max_curv_eqcorrscan, overlaps_incomplete, poisson_ci, split_windows)
 
 from region import RESULTS  # noqa: E402
 OUT = os.path.join(RESULTS, "temporal")
@@ -60,25 +60,31 @@ def main():
                 ref = full[(full.mag >= thr - 1e-9) & (full.time.dt.year >= y0)]
                 if mtype:
                     sel, ref = sel[sel.magType_norm == mtype], ref[ref.magType_norm == mtype]
-                for a, b in [(y0, 2026)] + report_periods(y0):
-                    start = pd.Timestamp(f"{a}-01-01")
-                    end = min(pd.Timestamp(f"{b + 1}-01-01"), CATALOG_END)
+                periods = [(f"{a}-{b}", a, b, pd.Timestamp(f"{a}-01-01"),
+                            min(pd.Timestamp(f"{b + 1}-01-01"), ANALYSIS_END))
+                           for a, b in [(y0, (ANALYSIS_END - pd.Timedelta(days=1)).year)] + report_periods(y0)]
+                periods += [(label, s.year, (e - pd.Timedelta(days=1)).year, s, e) for label, s, e in split_windows(y0)]
+                for period, a, b, start, end in periods:
                     seg = sel[(sel.time >= start) & (sel.time < end)]
                     rseg = ref[(ref.time >= start) & (ref.time < end)]
                     worst = max([v for k, v in mcs.items() if a <= k + 9 and k <= b] or [np.nan])
                     for pop in POPULATIONS:
                         part = seg if pop == "all" else seg[seg.depth_class == pop]
                         r = dict(catalog=name, case=case, scenario=scen, threshold=thr, magnitudes=mtype or "all types",
-                                 period=f"{a}-{b}", population=pop, max_decade_mc_authors=round(worst, 2),
+                                 period=period, population=pop, max_decade_mc_authors=round(worst, 2),
                                  complete_by_authors_mc=bool(worst <= thr + 1e-9),
                                  share_solved_depth=(rseg.depth_type.isin(SOLVED_DEPTH).mean() if len(rseg) else np.nan))
                         r.update(summarise(part, start, end, thr))
+                        if split_windows(y0):
+                            r["includes_incomplete_period"] = overlaps_incomplete(start, end)
                         rows.append(r)
     t = pd.DataFrame(rows)
     t.to_csv(os.path.join(OUT, "temporal_summary.csv"), index=False)
     inter = t[t.population == "intermediate"]
     inter.to_csv(os.path.join(OUT, "intermediate_summary.csv"), index=False)
     plot(t)
+    if "includes_incomplete_period" in t:
+        inter[inter.period.str.endswith("split")].to_csv(os.path.join(OUT, "before_after_split.csv"), index=False)
     pd.set_option("display.width", 250)
     cols = ["catalog", "case", "scenario", "period", "N", "rate_per_yr", "rate_ci95_low", "rate_ci95_high", "cv",
             "cv_p_two_sided", "complete_by_authors_mc", "share_solved_depth"]
@@ -100,7 +106,7 @@ def plot(t):
             ax.errorbar(x, d.rate_per_yr, yerr=[d.rate_per_yr - d.rate_ci95_low, d.rate_ci95_high - d.rate_per_yr],
                         fmt="o", color=col, capsize=3, label=pop)
             for xi, (_, r) in zip(x, d.iterrows()):
-                if not r.complete_by_authors_mc:
+                if not r.complete_by_authors_mc or r.get("includes_incomplete_period", False) is True:
                     ax.annotate("inc.", (xi, r.rate_ci95_high), fontsize=7, ha="center", va="bottom", color="0.4")
         ax.set_xticks(np.arange(len(d)), d.period, rotation=25, fontsize=8)
         ax.set_title(f"{'USGS' if cat == 'usgs' else 'USGS + ISC'}\n{scen}", fontsize=9)

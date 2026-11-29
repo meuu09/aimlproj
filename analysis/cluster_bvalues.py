@@ -1,4 +1,4 @@
-"""b-value against magnitude cutoff for each DBSCAN cluster, all clusters pooled and the whole region.
+"""b-value against magnitude cutoff for each cluster, all clusters pooled and the whole region.
 
 Intermediate-depth events with solved depths from the region's start year. A b-value is reported only with at least
 20 events above the cutoff. A Gutenberg-Richter catalog gives a flat curve above its completeness magnitude.
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.path import Path
 
 from region import NAME, RESULTS
-from seis_utils import CLUSTER_POLYS, PARAMS, b_bootstrap, b_mle, load_catalog
+from seis_utils import ANALYSIS_END, CLUSTER_POLYS, PARAMS, b_bootstrap, b_mle, load_catalog
 
 OUT = os.path.join(RESULTS, "clusters")
 CUTOFFS = np.round(PARAMS["cutoff_grid"], 1)
@@ -24,6 +24,7 @@ if not CLUSTER_POLYS:
 rows = []
 for cat, label in (("usgs", "USGS"), ("combined", "USGS + ISC")):
     df, _ = load_catalog(cat, include_fixed=False, start_year=START, verbose=False)
+    df = df[df.time < ANALYSIS_END]
     inter = df[df.depth_class == "intermediate"]
     xy = inter[["longitude", "latitude"]].values
     masks = [Path(p).contains_points(xy) for p in CLUSTER_POLYS]

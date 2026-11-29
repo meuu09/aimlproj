@@ -9,7 +9,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-from region import DATA, NAME, RESULTS  # noqa: E402  (HIM_REGION selects the study region, see region.py)
+from region import DATA, NAME, PREFERRED_MAG_AGENCY, RESULTS  # noqa: E402  (HIM_REGION selects the study region, see region.py)
 LOG = os.path.join(RESULTS, "run_log.txt")
 GENERIC = NAME != "himachal"      # other regions: settings are derived from the data and clusters come from DBSCAN
 ANALYSES = (["analysis.him_ides_himachal", "analysis.depth_clusters"] if GENERIC else
@@ -60,19 +60,28 @@ def steps(argv):
                m("robustness.cluster_robustness_per_cluster" if GENERIC else "robustness.cluster_robustness"),
                ["combine"] + G),
               ("depth_sensitivity", m("robustness.depth_sensitivity"), ["combine"] + G)]
+        if PREFERRED_MAG_AGENCY:
+            s += [("magnitude_sensitivity", m("analysis.magnitude_sensitivity"), ["combine"] + G)]
         if GENERIC:
-            s += [(n, m(f"analysis.{n}"), ["combine", "define"]) for n in ("cluster_summaries", "cluster_bvalues")]
+            s += [(n, m(f"analysis.{n}"), ["combine", "define"] + (["cluster_robustness"] if n == "cluster_summaries" else []))
+                  for n in ("cluster_summaries", "cluster_bvalues")]
             if NAME == "himalaya":      # validation only: the paper's polygons against the DBSCAN clusters
                 s.append(("paper_polygon_check", m("analysis.paper_polygon_check"), ["define"]))
-    s += [("tests", m("pytest", "-q", "tests"), [n for n, _, _ in s]),
-          ("manifest", m("tools.write_manifest"), ["tests"])]
+    done = [n for n, _, _ in s]
+    # unit tests use fixed example cases of the default region; the data checks run on the selected region
+    s += [("unit_tests", m("pytest", "-q", "tests", "--ignore=tests/test_data_consistency.py"), done),
+          ("tests", m("pytest", "-q", "tests/test_data_consistency.py"), done),
+          ("manifest", m("tools.write_manifest"), ["unit_tests", "tests"])]
     return s
 
 
 def run(args, log):
     """Run one step with the current Python; log its status and time."""
     t0 = time.time()
-    r = subprocess.run([sys.executable] + args, cwd=HERE, capture_output=True, text=True, encoding="utf-8")
+    env = dict(os.environ)
+    if "--ignore=tests/test_data_consistency.py" in args:
+        env.pop("HIM_REGION", None)
+    r = subprocess.run([sys.executable] + args, cwd=HERE, capture_output=True, text=True, encoding="utf-8", env=env)
     status = "ok" if r.returncode == 0 else f"FAILED ({r.returncode})"
     line = f"{status:>12}  {time.time() - t0:6.1f}s  {' '.join(args)}"
     print(line, flush=True)

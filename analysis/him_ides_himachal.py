@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-from seis_utils import (PARAMS, report_periods, BOX, CATALOG_END, DEEP_MAX, LONG_CLASS, SOLVED_DEPTH, b_lsq, b_mle, b_reliability, case_label,
+from seis_utils import (DEEP_MIN, PARAMS, report_periods, BOX, ANALYSIS_END, DEEP_MAX, LONG_CLASS, SOLVED_DEPTH, b_lsq, b_mle, b_reliability, case_label,
                         case_name, cv, interevent_days, load_catalog, max_curv, max_curv_eqcorrscan, parse_args,
                         poisson_ci, results_base, xy_km)
 
@@ -19,7 +19,9 @@ CASE_LABEL = case_label(ARGS)
 OUT = os.path.join(results_base(ARGS), CASE)
 START_YEAR = PARAMS["start_year"]
 MC_CUT = PARAMS["mc_cut"]
-MAG_WORD = "mostly mb" if CATALOG == "usgs" else "mixed types: mb, ML, MD, Mw"
+from region import PREFERRED_MAG_AGENCY  # noqa: E402
+MAG_WORD = ("mostly mb" if CATALOG == "usgs" else
+            f"mostly {PREFERRED_MAG_AGENCY}, mixed types" if PREFERRED_MAG_AGENCY else "mixed types: mb, ML, MD, Mw")
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -69,9 +71,9 @@ def time_axis(ax):
 
 fig = plt.figure(figsize=(13, 6.5))
 ax1 = plt.subplot2grid((2, 4), (0, 0), colspan=3, rowspan=2)
-groups = [(unc, C_FIX, "+", f"Uncertain: error bar crosses 40 or 150 km (N={len(unc)})"),
-          (shal, C_SHAL, "o", f"Shallow: depth + error < 40 km (N={len(shal)})"),
-          (deep, C_DEEP, "X", f"Intermediate: 40 ≤ depth ± error ≤ 150 km (N={len(deep)})")]
+groups = [(unc, C_FIX, "+", f"Uncertain: error bar crosses {DEEP_MIN:g} or {DEEP_MAX:g} km (N={len(unc)})"),
+          (shal, C_SHAL, "o", f"Shallow: depth + error < {DEEP_MIN:g} km (N={len(shal)})"),
+          (deep, C_DEEP, "X", f"Intermediate: {DEEP_MIN:g} ≤ depth ± error ≤ {DEEP_MAX:g} km (N={len(deep)})")]
 if len(vdeep):
     groups.append((vdeep, "k", "D", f"Deep: depth − error > {DEEP_MAX:.0f} km (N={len(vdeep)})"))
 for df, col, mk, lab in groups:
@@ -116,7 +118,7 @@ ax1.set_ylabel("Frequency"); ax1.set_xlabel(f"Magnitude ({MAG_WORD})")
 ax2 = ax1.twinx()
 res = {}
 for lab, df, col, ls, mk in [(f"All events ({USED})", raw, "k", "-", "+"),
-                             ("Intermediate (40 ≤ depth ± error ≤ 150 km)",
+                             (f"Intermediate ({DEEP_MIN:g} ≤ depth ± error ≤ {DEEP_MAX:g} km)",
                               raw[raw.depth_class.str.startswith("intermediate")], C_DEEP, "--", "o")]:
     m = df.mag.values
     b, steps, cum, fn = b_lsq(m, MC_CUT)
@@ -149,11 +151,11 @@ cat["along_km"] = np.c_[x, y] @ ax_dir
 strike_az = (np.degrees(np.arctan2(ax_dir[0], ax_dir[1])) + 360) % 360
 fig, ax = plt.subplots(figsize=(12, 6))
 sc = ax.scatter(cat.time, cat.along_km, s=cat.mag**2 * 2.5,
-                c=cat.depth, cmap="viridis_r", vmin=0, vmax=150,
+                c=cat.depth, cmap="viridis_r", vmin=0, vmax=DEEP_MAX,
                 edgecolors=np.where(cat.depth_class.str.startswith("intermediate"), C_DEEP, "k"),
                 linewidths=np.where(cat.depth_class.str.startswith("intermediate"), 2.0, 0.4),
                 alpha=0.85, zorder=3)
-ax.scatter([], [], s=60, facecolors="none", edgecolors=C_DEEP, lw=2, label="intermediate (40 ≤ depth ± error ≤ 150 km)")
+ax.scatter([], [], s=60, facecolors="none", edgecolors=C_DEEP, lw=2, label=f"intermediate ({DEEP_MIN:g} ≤ depth ± error ≤ {DEEP_MAX:g} km)")
 cb = plt.colorbar(sc, ax=ax)
 cb.set_label("Solved depth (km)" if not INCLUDE_FIXED else "Depth as reported, incl. fixed (km)")
 ax.set_xlabel("Time (UTC)"); ax.set_ylabel(f"Distance along arc, azimuth {strike_az:.0f}° (km)")
@@ -172,10 +174,10 @@ bx = xy_km(np.array(BOX["lon"]), np.array(BOX["lat"]), lon_c, lat_c)
 for cls, mk in [("intermediate", "o"), ("shallow", "^"), ("uncertain", "s"), ("deep", "D")]:
     sel = cat.depth_class.str.startswith(cls).values
     if sel.any():
-        p = ax.scatter(ex[sel], ny[sel], -cat.depth[sel], c=cat.depth[sel], cmap="viridis_r", vmin=0, vmax=150,
+        p = ax.scatter(ex[sel], ny[sel], -cat.depth[sel], c=cat.depth[sel], cmap="viridis_r", vmin=0, vmax=DEEP_MAX,
                        marker=mk, s=cat.mag[sel]**2 * 2.5, edgecolors="k", linewidths=0.3, alpha=0.9, label=cls)
-ax.set_xlim(*bx[0]); ax.set_ylim(*bx[1]); ax.set_zlim(-200, 0)
-ax.set_box_aspect((np.ptp(bx[0]), np.ptp(bx[1]), 200 * VEX))
+ax.set_xlim(*bx[0]); ax.set_ylim(*bx[1]); ax.set_zlim(-(DEEP_MAX + 50), 0)
+ax.set_box_aspect((np.ptp(bx[0]), np.ptp(bx[1]), (DEEP_MAX + 50) * VEX))
 ax.set_xlabel("East (km)"); ax.set_ylabel("North (km)"); ax.set_zlabel("Depth (km)", labelpad=12)
 ax.legend(loc="upper left", fontsize=9, title="depth class (marker)")
 ax.set_title((f"Solved depths only, M≥{MC_CUT} (N={len(cat)}); fixed/unflagged depths not used; "
@@ -191,7 +193,7 @@ periods = report_periods(START_YEAR)
 rows = []
 for a, b_ in periods:
     seg = raw[(raw.time.dt.year >= a) & (raw.time.dt.year <= b_)]
-    stop = min(pd.Timestamp(f"{b_ + 1}-01-01"), CATALOG_END)
+    stop = min(pd.Timestamp(f"{b_ + 1}-01-01"), ANALYSIS_END)
     yrs = (stop - pd.Timestamp(f"{a}-01-01")).days / 365.25
     n44 = (seg.mag >= MC_CUT).sum()
     bm, bs, n = b_mle(seg.mag.values, MC_CUT)
