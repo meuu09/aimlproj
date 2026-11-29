@@ -96,10 +96,11 @@ Clusters 4–7 have fewer than 20 events.
 
 ## 5. Can the depths be trusted? (`geology/focal_mechanisms.csv`)
 
-Nine catalog-intermediate events have a Global CMT solution. CMT centroid depth is at least 40 km for **6 of 9**
-(40–103 km); the other three are at 15–35 km. Individual differences reach about 48 km although the median is small.
-So some intermediate depths are supported independently and some are not. The sample is small and CMT depths have their
-own uncertainty.
+26 catalog-intermediate events have a Global CMT solution. CMT centroid depth is at least 40 km for **16 of 26**
+(range 12–118 km); the other 10 are shallower. The median size of the catalog–CMT difference is about
+20 km and the largest about 48 km. So some intermediate depths are supported independently and many are not
+tightly constrained. The sample is small and CMT depths have their own uncertainty. (An earlier version used only the
+first page of the CMT search, 9 events; this is corrected.)
 
 A 40 km threshold does not by itself mean mantle: the crust under much of this region, Tibet in particular, is thicker
 than 40 km (needs a cited crustal-thickness source in the report). These results cannot separate lower-crustal from

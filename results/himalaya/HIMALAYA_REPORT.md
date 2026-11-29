@@ -46,7 +46,7 @@ again from the new data.
 | Clustering in time | None detected within any single period; the full 1995–2026 span departs from Poisson because the rate varies |
 | Sequences and migration | Two three-event candidates with the paper's window; migration cannot be tested |
 | b-value | No single value is justified for intermediate events |
-| Depth reliability | Independent depths support 6 of 9 testable intermediate events |
+| Depth reliability | Global CMT depths are also 40 km or more for 16 of 26 testable intermediate events |
 
 ---
 
@@ -163,8 +163,12 @@ below sends such events to "uncertain".
 
 ### 3.6 Global CMT
 
-98 moment-tensor solutions in the box (`geology/focal_mechanisms.csv`), used to check depths and faulting style.
-97 match a catalog event within 30 s and 100 km.
+562 moment-tensor solutions in the box, 1977–2026 (`geology/focal_mechanisms.csv`), used to check depths and faulting style.
+561 match a catalog event within 30 s and 100 km.
+
+*Correction: an earlier version of this report used only the first page of the search results (98 solutions, ending in
+2001). The download now reads every page and stops with an error if the file is incomplete. Only the Global CMT numbers,
+the mechanisms on Figure 5 and Section 6.10 changed because of this.*
 
 ---
 
@@ -344,8 +348,8 @@ also close to the Indo-Burman corner that was removed.
 
 ![Base map with focal mechanisms](clustering/base_map.png)
 
-*Figure 5. Epicentres by depth class, cluster outlines and Global CMT mechanisms. No fault traces are drawn for this
-region.*
+*Figure 5. Epicentres by depth class, cluster outlines and the Global CMT mechanisms of intermediate-depth events. No
+fault traces are drawn for this region.*
 
 ![DBSCAN by depth class](combined_usgs_isc/excluding_fixed/depth_clusters/DepthClusters_map.png)
 
@@ -470,8 +474,8 @@ events at or above the cutoff.)
 
 ![Cluster time series](clusters/cluster_time_series_combined.png)
 
-*Figure 12. All intermediate events in clusters 1–6, all magnitudes and years: magnitude (left, coloured by depth) and
-depth with errors (right). Cluster 7 is not plotted. Dense groups of small events, for example in cluster 2 around
+*Figure 12. All intermediate events in the seven clusters, all magnitudes and years: magnitude (left, coloured by depth) and
+depth with errors (right). Dense groups of small events, for example in cluster 2 around
 2006–2009, are mostly below the cutoff. Below the cutoff, changes in detection cannot be separated from changes in
 activity.*
 
@@ -568,29 +572,47 @@ Interpretation:
 
 ### 6.10 Depth reliability: comparison with Global CMT
 
-Nine catalog-intermediate events have a Global CMT solution.
+26 catalog-intermediate events have a Global CMT solution.
 
 | Date | Location (°N, °E) | Mw | CMT centroid depth (km) | Catalog depth ± error (km) |
 |---|---|---|---|---|
+| 2017-12-06 | 35.72, 77.56 | 5.2 | 118.1 | 74.3 ± 4.3 |
+| 2009-12-06 | 35.78, 77.35 | 5.2 | 110.7 | 69.4 ± 2.6 |
 | 1992-01-24 | 35.47, 74.50 | 5.5 | 103.4 | 71.9 ± 1.8 |
+| 2024-02-26 | 29.68, 88.03 | 5.0 | 98.3 | 89.5 ± 5.4 |
+| 2019-05-04 | 26.23, 95.72 | 5.3 | 96.4 | 85.9 ± 4.7 |
 | 1996-04-01 | 31.50, 73.46 | 5.2 | 91.7 | 44.1 ± 0.6 |
+| 2013-10-20 | 35.76, 77.42 | 5.1 | 89.9 | 96.8 ± 5.1 |
 | 2001-07-16 | 33.01, 73.12 | 5.1 | 85.2 | 47.7 ± 2.3 |
+| 2010-02-26 | 28.41, 86.73 | 5.2 | 84.5 | 74.7 ± 3.6 |
 | 1996-06-09 | 28.33, 92.20 | 5.2 | 83.0 | 78.4 ± 0.9 |
+| 2005-03-23 | 26.08, 95.29 | 5.0 | 79.0 | 71.5 ± 2.8 |
+| 2005-02-03 | 26.12, 95.56 | 4.9 | 78.6 | 78.9 ± 2.8 |
+| 2005-03-26 | 28.26, 87.93 | 4.8 | 69.6 | 77.3 ± 2.0 |
+| 2012-05-11 | 26.19, 92.89 | 5.4 | 46.1 | 43.3 ± 2.5 |
 | 1980-11-19 | 27.39, 88.75 | 6.3 | 44.1 | 43.5 ± 1.7 |
 | 1985-08-01 | 29.16, 95.13 | 5.7 | 40.0 | 43.1 ± 1.1 |
 | 1988-08-20 | 26.78, 86.61 | 6.9 | 34.7 | 58.1 ± 1.4 |
 | 1987-08-09 | 29.42, 83.65 | 5.6 | 34.0 | 47.1 ± 1.5 |
+| 2006-02-15 | 33.64, 81.38 | 4.9 | 30.5 | 51.3 ± 3.4 |
+| 2004-02-10 | 32.74, 83.30 | 4.9 | 28.8 | 59.0 ± 9.2 |
+| 2014-01-16 | 31.87, 90.28 | 5.1 | 26.9 | 46.5 ± 4.5 |
+| 2009-11-26 | 35.26, 81.54 | 5.0 | 25.8 | 49.0 ± 8.6 |
+| 2013-07-09 | 32.76, 78.20 | 5.0 | 25.2 | 49.9 ± 2.9 |
+| 2013-10-21 | 35.34, 77.08 | 5.6 | 16.5 | 48.7 ± 4.6 |
 | 1996-07-31 | 30.17, 88.18 | 5.5 | 15.0 | 46.1 ± 3.2 |
+| 2017-08-23 | 35.41, 74.58 | 4.7 | 12.0 | 49.6 ± 8.8 |
 
-- **6 of 9** have a CMT depth of at least 40 km; 3 do not.
-- The median difference (catalog − CMT) is only −0.6 km, but single events differ by up to about 48 km, far more than
-  the quoted catalog errors.
-- The quoted errors can therefore understate the real depth uncertainty. This sample is small, contains only larger
+- **16 of 26** (62%) have a CMT depth of at least 40 km; 10 do not.
+- The median difference (catalog − CMT) is 1.7 km, but the median **size** of the difference is 20 km, and the largest is
+  48 km. This is far more than most quoted catalog errors.
+- The quoted errors can therefore understate the real depth uncertainty. The sample is small, contains only larger
   events, and CMT centroid depths have their own uncertainty.
 
-Across the box, the 98 mechanisms are: 35 normal, 31 strike-slip, 17 thrust, 13 oblique/unknown and 2 normal with
-strike-slip. Most belong to shallow or uncertain events (83 shallow, 9 intermediate, 5 uncertain among the matched
-ones), so they do not describe intermediate-depth faulting.
+Across the box, the 562 mechanisms are: 193 strike-slip, 189 normal, 111 thrust, 42 oblique/unknown, 24 normal with
+strike-slip and 3 thrust with strike-slip. Among the matched ones, 481 belong to shallow events, 26 to
+intermediate, 54 to uncertain and 0 to deep events, so the regional totals do not describe intermediate-depth
+faulting.
 
 ---
 
