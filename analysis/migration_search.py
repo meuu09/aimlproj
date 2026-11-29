@@ -17,6 +17,7 @@ CATALOGS = [("usgs", "usgs", False), ("combined", "combined", False), ("combined
 DAYS, KMS = [5, 10, 20, 30, 60], [10, 20, 30, 50]
 PAPER = (20, 20)
 MIN_EVENTS = 3
+MAX_PANELS = 12
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -74,6 +75,9 @@ def main():
     g.to_csv(os.path.join(OUT, "window_sensitivity.csv"), index=False)
     c = pd.DataFrame(cands_out)
     c.to_csv(os.path.join(OUT, "sequence_candidates_20d_20km.csv"), index=False)
+    if len(plots) > MAX_PANELS:                  # the table keeps every candidate; the figure shows the largest
+        print(f"figure: {MAX_PANELS} largest of {len(plots)} candidate sequences")
+        plots = sorted(plots, key=lambda x: -x[3]["n_events"])[:MAX_PANELS]
     if plots:
         fig, axs = plt.subplots(1, len(plots), figsize=(4 * len(plots), 3.6), squeeze=False)
         for ax, (title, t, r, row) in zip(axs[0], plots):

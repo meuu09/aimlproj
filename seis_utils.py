@@ -8,7 +8,7 @@ import pandas as pd
 
 from region import (BOX, DATA, DEEP_MAX, DEEP_MIN, EXCLUDE, HERE, NAME as REGION, RESULTS, SOLVED_DEPTH_TYPES,  # noqa: E402
                     USGS_FILE, excluded)
-from region import CATALOG_END as _END, CATALOG_START as _START  # noqa: E402
+from region import ANALYSIS_END as _AEND, CATALOG_END as _END, CATALOG_START as _START  # noqa: E402
 
 USGS_CSV = USGS_FILE
 DEPTH_TYPES = os.path.join(DATA, "usgs_depth_type.csv")
@@ -34,6 +34,7 @@ PARAMS = _load_params()
 
 CATALOG_START = pd.Timestamp(_START)
 CATALOG_END = pd.Timestamp(_END)
+ANALYSIS_END = pd.Timestamp(_AEND)     # end of the comparisons over time (= CATALOG_END unless the region sets it)
 SOLVED_DEPTH = SOLVED_DEPTH_TYPES      # depth-type flags of a determined depth (regions/<name>.json)
 EARTH_R = 6371.0
 
@@ -53,7 +54,9 @@ def _load_cluster_polys():
         return [[tuple(v) for v in poly] for poly in json.load(f)["polygons"]]
 
 
-CLUSTER_LABEL = "Kishtwar outline" if REGION == "himachal" else "DBSCAN cluster outlines"
+from region import CLUSTER_METHOD  # noqa: E402
+CLUSTER_NAME = CLUSTER_METHOD.upper()
+CLUSTER_LABEL = "Kishtwar outline" if REGION == "himachal" else f"{CLUSTER_NAME} cluster outlines"
 CLUSTER_POLYS = _load_cluster_polys()
 
 
@@ -95,7 +98,7 @@ def parse_args(description="", argv=None):
 
 def report_periods(start_year, last_year=None):
     """[(first, last)] reporting periods: from start_year to the end of its decade, then by decade to the catalog end."""
-    last_year = last_year or (CATALOG_END - pd.Timedelta(days=1)).year
+    last_year = last_year or (ANALYSIS_END - pd.Timedelta(days=1)).year
     out, a = [], int(start_year)
     while a <= last_year:
         b = min(a // 10 * 10 + 9, last_year)
@@ -307,6 +310,71 @@ def norm_magtype(types):
     return s.map(lambda t: MAGTYPE_NORM.get(str(t).lower(), t) if pd.notna(t) else "none")
 
 
+def max_extent_km(x, y):
+    """Largest distance between any two points (km). Only convex-hull corners can be the farthest pair."""
+    pts = np.c_[x, y].astype(float)
+    if len(pts) > 3:
+        from scipy.spatial import ConvexHull, QhullError
+        try:
+            pts = pts[ConvexHull(pts).vertices]
+        except QhullError:                       # all points on a line: keep them all
+            pass
+    return float(np.max(np.hypot(*(pts[:, None, :] - pts[None, :, :]).T))) if len(pts) else np.nan
+
+
+HDBSCAN_FRACTIONS = [0.005, 0.0075, 0.01, 0.015, 0.02, 0.03, 0.04]   # minimum cluster size / number of events
+HDBSCAN_MIN_SAMPLES, HDBSCAN_MIN_SIZE = 10, 10
+
+
+def hdbscan_labels(lat, lon, fraction, min_samples=HDBSCAN_MIN_SAMPLES):
+    """HDBSCAN on epicentres (local km grid centred on the data). The minimum cluster size is a fraction of
+    the number of events, so catalogs of different size are treated alike. Noise is -1."""
+    from sklearn.cluster import HDBSCAN
+    lat, lon = np.asarray(lat, dtype=float), np.asarray(lon, dtype=float)
+    size = max(HDBSCAN_MIN_SIZE, int(round(fraction * len(lat))))
+    if len(lat) < max(size, min_samples):
+        return np.full(len(lat), -1)
+    x, y = xy_km(lon, lat, float(np.mean(lon)), float(np.mean(lat)))
+    return HDBSCAN(min_cluster_size=size, min_samples=min_samples, copy=True).fit_predict(np.c_[x, y])
+
+
+def cluster_labels(lat, lon):
+    """Cluster labels (noise -1) with the region's method and derived settings."""
+    from region import CLUSTER_METHOD
+    if CLUSTER_METHOD == "hdbscan":
+        return hdbscan_labels(lat, lon, PARAMS["hdbscan_fraction"], PARAMS["hdbscan_min_samples"])
+    from sklearn.cluster import DBSCAN
+    if len(lat) < PARAMS["min_events"]:
+        return np.full(len(lat), -1)
+    return DBSCAN(eps=PARAMS["eps_km"] / EARTH_R, min_samples=PARAMS["min_events"],
+                  metric="haversine").fit_predict(np.radians(np.c_[lat, lon]))
+
+
+def _naive_utc(value):
+    """Timestamp in UTC without a time zone, like the catalog times of load_catalog."""
+    t = pd.Timestamp(value)
+    return t.tz_convert("UTC").tz_localize(None) if t.tzinfo else t
+
+
+def split_windows(start_year):
+    """[(label, start, end)] before and from the region's split date; empty for regions without one."""
+    from region import SPLIT_DATE
+    if not SPLIT_DATE:
+        return []
+    cut = _naive_utc(SPLIT_DATE)
+    return [(f"before {cut:%Y-%m-%d} split", _naive_utc(f"{start_year}-01-01"), cut),
+            (f"from {cut:%Y-%m-%d} split", cut, _naive_utc(ANALYSIS_END))]
+
+
+def overlaps_incomplete(start, end):
+    """True if [start, end) overlaps the region's known incomplete period."""
+    from region import INCOMPLETE_PERIOD
+    if not INCOMPLETE_PERIOD:
+        return False
+    a, b = map(_naive_utc, INCOMPLETE_PERIOD)
+    return bool(_naive_utc(start) < b and _naive_utc(end) > a)
+
+
 def haversine_km(lat1, lon1, lat2, lon2):
     """Great-circle distance in km."""
     p = np.radians
@@ -513,23 +581,31 @@ def candidate_sequences(df, days=20.0, km=20.0, min_events=3):
     as in Michailos et al. 2021 Sect. 3.2.3. All candidates are returned; overlaps are not removed."""
     d = df.sort_values("time").reset_index(drop=True)
     t = d.time.values
+    lat, lon, dep, ids = d.latitude.values, d.longitude.values, d.depth.values, d.id.values
+    # t is sorted, so each event's time window is a slice: no scan over the whole catalog per event
+    lo = np.searchsorted(t, t, side="right")                                      # strictly later events
+    hi = np.searchsorted(t, t + np.timedelta64(int(days * 86400), "s"), side="right")
     out = []
-    for i in range(len(d)):
-        later = np.flatnonzero((t > t[i]) & (t <= t[i] + np.timedelta64(int(days * 86400), "s")))
-        if len(later) + 1 < min_events:
-            continue
-        r = hypo_dist_km(d.latitude[i], d.longitude[i], d.depth[i], d.latitude.values[later],
-                         d.longitude.values[later], d.depth.values[later])
-        members = [i] + list(later[r <= km])
+    for i in np.flatnonzero(hi - lo + 1 >= min_events):
+        i = int(i)
+        later = np.arange(lo[i], hi[i])
+        r = hypo_dist_km(lat[i], lon[i], dep[i], lat[later], lon[later], dep[later])
+        members = [i] + later[r <= km].tolist()
         if len(members) >= min_events:
-            out.append(dict(first=i, members=members, ids=tuple(d.id[members])))
+            out.append(dict(first=i, members=members, ids=tuple(ids[members])))
     return d, out
 
 
 def resolve_overlaps(cands):
     """Drop candidates whose member set is a strict subset of another candidate's (documented rule)."""
     sets = [set(c["ids"]) for c in cands]
-    return [c for k, c in enumerate(cands) if not any(sets[k] < s for s in sets)]
+    holders = {}                                   # event id -> candidates that contain it
+    for k, members in enumerate(sets):
+        for e in members:
+            holders.setdefault(e, []).append(k)
+    # a superset of candidate k must contain every member of k, so only the holders of its rarest member are checked
+    return [c for k, c in enumerate(cands)
+            if not any(sets[k] < sets[j] for j in min((holders[e] for e in sets[k]), key=len))]
 
 
 def migration_fit(t_days, r_km, n_perm=2000, seed=0):

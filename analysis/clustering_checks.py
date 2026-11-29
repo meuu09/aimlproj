@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
+from scipy.spatial import cKDTree
 from shapely.geometry import Polygon
 from sklearn.cluster import DBSCAN
 from sklearn.metrics import adjusted_rand_score
@@ -103,9 +104,8 @@ def st_feasibility(name, d, km=30.0, days=365.0):
     """How many intermediate events have >= MIN_EVENTS-1 neighbours within km and days (ST-DBSCAN core points)."""
     xyz = coords_3d(d)[:, :2]
     t = d.time.values.astype("datetime64[s]").astype(float) / 86400
-    near = (np.hypot(*(xyz[:, None, :] - xyz[None, :, :]).transpose(2, 0, 1)) <= km) & (
-        np.abs(t[:, None] - t[None, :]) <= days)
-    cores = int(((near.sum(1) - 1) >= MIN_EVENTS - 1).sum())
+    neighbours = cKDTree(xyz).query_ball_point(xyz, r=km)          # includes the event itself; avoids an n x n matrix
+    cores = sum(int((np.abs(t[nb] - t[i]) <= days).sum()) - 1 >= MIN_EVENTS - 1 for i, nb in enumerate(neighbours))
     return dict(catalog=name, n_intermediate=len(d), space_km=km, time_days=days, n_core_points=cores)
 
 
@@ -139,12 +139,18 @@ def gaf534_azimuth():
     return np.nan
 
 
+MAX_MECHANISMS = 150
+
+
 def base_map(sets, fm):
     """Epicentres by depth class, GEM faults, Kishtwar outline, GCMT mechanisms and reference towns."""
     g = json.load(open(GEM_FAULTS)) if os.path.exists(GEM_FAULTS) else {"features": []}
     fig, axs = plt.subplots(1, len(sets), figsize=(8 * len(sets), 6.8), squeeze=False)
     col = {"thrust": "#d62728", "thrust with strike-slip": "#ff7f0e", "strike-slip": "#2ca02c",
            "normal": "#1f77b4", "normal with strike-slip": "#17becf", "unknown (oblique)": "#7f7f7f"}
+    crowded = len(fm) > MAX_MECHANISMS       # too many to read: draw only those of intermediate-depth events
+    if crowded:
+        fm = fm[fm.catalog_depth_class == "intermediate"]
     for ax, (name, d) in zip(axs[0], sets):
         for f in g["features"]:
             lines = [f["geometry"]["coordinates"]] if f["geometry"]["type"] == "LineString" else f["geometry"]["coordinates"]
@@ -159,7 +165,7 @@ def base_map(sets, fm):
             p = np.array(list(coords) + [coords[0]])
             ax.plot(p[:, 0], p[:, 1], "k--", lw=1, label=CLUSTER_LABEL if n_poly == 0 else None)
         for reg, gg in fm.groupby("regime"):
-            ax.scatter(gg.centroid_longitude, gg.centroid_latitude, marker="*", s=140, c=col.get(reg, "k"),
+            ax.scatter(gg.centroid_longitude, gg.centroid_latitude, marker="*", s=45 if crowded else 140, c=col.get(reg, "k"),
                        edgecolors="k", lw=0.5, zorder=4, label=f"GCMT {reg} ({len(gg)})")
         for town, (lo, la) in TOWNS.items():
             ax.plot(lo, la, "ks", ms=3)
@@ -169,6 +175,8 @@ def base_map(sets, fm):
         ax.set_xlabel("Longitude (°)"); ax.set_ylabel("Latitude (°)"); ax.legend(fontsize=7, **(dict(loc="lower left") if REGION == "himachal" else
                                        dict(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3)))
     note = "Stars: Global CMT centroids, regime from axis plunges (Zoback 1992). Town positions approximate."
+    if crowded:
+        note += " Only mechanisms matched to intermediate-depth events of the combined catalog are drawn."
     if g["features"]:
         note = ("Grey lines: GEM Global Active Faults (Styron & Pagani 2020, CC BY-SA 4.0)"
                 + ("; coverage of the Indian NW Himalaya is incomplete (no frontal-thrust traces near Kishtwar). "

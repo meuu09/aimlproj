@@ -5,9 +5,8 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from sklearn.cluster import DBSCAN
 
-from seis_utils import (PARAMS, BOX, DEEP_MIN, EARTH_R, SOLVED_DEPTH, b_mle, case_label, case_name, cv, load_catalog,
+from seis_utils import (CLUSTER_METHOD, PARAMS, BOX, DEEP_MAX, DEEP_MIN, EARTH_R, SOLVED_DEPTH, cluster_labels, b_mle, case_label, case_name, cv, load_catalog, max_extent_km,
                         parse_args, results_base, xy_km)
 
 ARGS = parse_args("DBSCAN clusters per depth group")
@@ -16,7 +15,7 @@ OUT = os.path.join(results_base(ARGS), case_name(ARGS), "depth_clusters")
 CASE_LABEL = case_label(ARGS) + " | all years"
 EPS_KM, MIN_EVENTS = PARAMS["eps_km"], PARAMS["min_events"]
 MC_CUT = PARAMS["mc_cut"]
-PROFILE_AZ = 127.0
+from region import PROFILE_AZ  # noqa: E402  (arc strike of the region, degrees)
 GROUPS = [("intermediate", "#c62828"), ("uncertain", "#757575"), ("shallow", "#1565c0"), ("deep", "#000000")]
 os.makedirs(OUT, exist_ok=True)
 matplotlib.rc("font", size=11)
@@ -34,8 +33,7 @@ for g, _ in GROUPS:
     sub = cat[cat.group == g]
     if len(sub) < MIN_EVENTS:
         continue
-    X = np.radians(sub[["latitude", "longitude"]].values)
-    lab = DBSCAN(eps=EPS_KM / EARTH_R, min_samples=MIN_EVENTS, metric="haversine").fit_predict(X)
+    lab = cluster_labels(sub.latitude.values, sub.longitude.values)
     order = pd.Series(lab[lab >= 0]).value_counts().index.tolist()
     remap = {old: i + 1 for i, old in enumerate(order)}
     cat.loc[sub.index, "cluster"] = [remap.get(l, -1) for l in lab]
@@ -44,7 +42,7 @@ for g, _ in GROUPS:
         cl = sub[lab == old]
         lat0, lon0 = cl.latitude.mean(), cl.longitude.mean()
         x, y = xy_km(cl.longitude, cl.latitude, lon0, lat0)
-        span = float(np.max(np.hypot(x.values[:, None] - x.values[None, :], y.values[:, None] - y.values[None, :])))
+        span = max_extent_km(x.values, y.values)
         gaps = np.diff(cl.time.values).astype("timedelta64[s]").astype(float) / 86400
         bm, bs, nb = b_mle(cl.mag.values, MC_CUT)
         rows.append(dict(depth_group=g, cluster=k, n_events=len(cl), n_M_ge_Mc=int((cl.mag >= MC_CUT).sum()),
@@ -78,19 +76,23 @@ for ax, (g, col) in zip(axs, GROUPS):
                     ha="center", va="center", color="k",
                     bbox=dict(boxstyle="circle,pad=0.15", fc="white", ec="k", lw=0.6))
     nclu = sub.cluster[sub.cluster > 0].nunique()
-    title = {"intermediate": "Intermediate: 40 ≤ depth ± error ≤ 150 km",
-             "uncertain": "Uncertain: error bar crosses 40 or 150 km",
-             "shallow": "Shallow: depth + error < 40 km",
-             "deep": "Deep: depth − error > 150 km"}[g]
+    title = {"intermediate": f"Intermediate: {DEEP_MIN:g} ≤ depth ± error ≤ {DEEP_MAX:g} km",
+             "uncertain": f"Uncertain: error bar crosses {DEEP_MIN:g} or {DEEP_MAX:g} km",
+             "shallow": f"Shallow: depth + error < {DEEP_MIN:g} km",
+             "deep": f"Deep: depth − error > {DEEP_MAX:g} km"}[g]
     ax.set_title(f"{title}\n{len(sub)} events, {nclu} clusters", fontsize=11, color=col)
     ax.set_xlim(BOX["lon"][0] - 0.1, BOX["lon"][1] + 0.1); ax.set_ylim(BOX["lat"][0] - 0.1, BOX["lat"][1] + 0.1)
     ax.set_aspect(1 / np.cos(np.radians(33))); ax.set_xlabel("Longitude (°)"); ax.grid(alpha=0.2)
-    if len(sub):
+    if len(sub) and CLUSTER_METHOD == "hdbscan":         # large clusters fill the panel, so the legend goes below
+        ax.legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    elif len(sub):
         ax.legend(fontsize=7.5, loc="upper right", ncol=1 if nclu < 8 else 2, framealpha=0.85)
 axs[0].set_ylabel("Latitude (°)")
-fig.suptitle(f"DBSCAN clusters by depth group (radius {EPS_KM:.0f} km, ≥{MIN_EVENTS} events)   ·   {CASE_LABEL}",
+METHOD = (f"HDBSCAN clusters by depth group (minimum size {PARAMS['hdbscan_fraction']:.0%} of each group)"
+          if CLUSTER_METHOD == "hdbscan" else f"DBSCAN clusters by depth group (radius {EPS_KM:.0f} km, ≥{MIN_EVENTS} events)")
+fig.suptitle(f"{METHOD}   ·   {CASE_LABEL}",
              fontsize=11)
-plt.tight_layout(); fig.savefig(os.path.join(OUT, "DepthClusters_map.png"), dpi=200); plt.close(fig)
+plt.tight_layout(); fig.savefig(os.path.join(OUT, "DepthClusters_map.png"), dpi=200, bbox_inches="tight"); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(13, 5.5))
 lat0, lon0 = cat.latitude.mean(), cat.longitude.mean()
