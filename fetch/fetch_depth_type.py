@@ -1,15 +1,17 @@
 """Fetch the USGS origin depth-type flag for every event into data/usgs_depth_type.csv."""
 import csv
+import glob
 import json
 import os
 import sys
 import time
 import urllib.request
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(HERE, "data", "usgs_himachal_kashmir_M3plus_1970-2026.csv")
-DST = os.path.join(HERE, "data", "usgs_depth_type.csv")
-LOG = os.path.join(HERE, "data", "usgs_depth_type_failures.log")
+from region import DATA, HERE, USGS_FILE  # study region: set HIM_REGION (see region.py)
+
+SRC = USGS_FILE
+DST = os.path.join(DATA, "usgs_depth_type.csv")
+LOG = os.path.join(DATA, "usgs_depth_type_failures.log")
 URL = "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid={}&format=geojson"
 FIELDS = ["id", "depth_type", "origin_source", "depth_km"]
 
@@ -30,9 +32,27 @@ def fetch(event_id, attempts=4):
     return None
 
 
-def save(rows):
+# Optional parallel use: `--shard=K/N` fetches every N-th event into data/usgs_depth_type.csv.partK;
+# `--merge` combines the parts into usgs_depth_type.csv. Same requests, same flag; only faster.
+SHARD = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--shard=")), None)
+OUTPATH = DST + f".part{SHARD.split('/')[0]}" if SHARD else DST
+
+
+def merge():
+    """Combine DST and every .partK file into DST, one row per event in source order."""
+    rows = {}
+    for p in [DST] + sorted(glob.glob(DST + ".part*")):
+        if os.path.exists(p):
+            rows.update({r["id"]: r for r in csv.DictReader(open(p, encoding="utf-8"))
+                         if r["depth_type"] != "fetch_failed" or r["id"] not in rows})
+    ids = [r["id"] for r in csv.DictReader(open(SRC, encoding="utf-8"))]
+    save({i: rows[i] for i in ids if i in rows}, DST)
+    print(f"merged {len([i for i in ids if i in rows])} of {len(ids)} events -> {DST}")
+
+
+def save(rows, path=None):
     """Rewrite the output file (one row per event)."""
-    with open(DST, "w", newline="", encoding="utf-8") as f:
+    with open(path or OUTPATH, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
         w.writerows(rows.values())
@@ -40,10 +60,16 @@ def save(rows):
 
 def main():
     """Fetch every event that is missing or failed before; successful rows are not fetched again."""
+    if "--merge" in sys.argv:
+        return merge()
     done = {}
-    if os.path.exists(DST):
-        done = {r["id"]: r for r in csv.DictReader(open(DST, encoding="utf-8"))}
+    for p in (DST, OUTPATH):
+        if os.path.exists(p):
+            done.update({r["id"]: r for r in csv.DictReader(open(p, encoding="utf-8"))})
     ids = [r["id"] for r in csv.DictReader(open(SRC, encoding="utf-8"))]
+    if SHARD:
+        k, n = map(int, SHARD.split("/"))
+        ids = ids[k::n]
     todo = [i for i in ids if done.get(i, {}).get("depth_type", "fetch_failed") == "fetch_failed"]
     print(f"{len(ids)} events, {len(todo)} to fetch")
     for n, event_id in enumerate(todo, 1):

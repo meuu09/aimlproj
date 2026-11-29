@@ -6,16 +6,18 @@ import sys
 import time
 import urllib.request
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(HERE, "data", "isc_raw")
-OUT_EVENTS = os.path.join(HERE, "data", "isc_bulletin_events.csv")
-OUT_ORIGINS = os.path.join(HERE, "data", "isc_bulletin_origins.csv")
-BOX = dict(bot_lat=31, top_lat=35, left_lon=74, right_lon=79.5)
-YEARS = range(1970, 2027)
-DEPTH_PRIORITY = ["ISC-EHB", "ISC", "NEIC", "NDI"]
+from region import (BOX as REGION_BOX, CATALOG_END, CATALOG_START, DATA, HERE, MAGNITUDE_PRIORITY,  # study region: set HIM_REGION
+                    TRUSTED_DEPTH_AGENCIES)
+
+RAW = os.path.join(DATA, "isc_raw")
+OUT_EVENTS = os.path.join(DATA, "isc_bulletin_events.csv")
+OUT_ORIGINS = os.path.join(DATA, "isc_bulletin_origins.csv")
+BOX = dict(bot_lat=REGION_BOX["lat"][0], top_lat=REGION_BOX["lat"][1],
+           left_lon=REGION_BOX["lon"][0], right_lon=REGION_BOX["lon"][1])
+YEARS = range(int(CATALOG_START[:4]), int(CATALOG_END[:4]) + 1)
+DEPTH_PRIORITY = TRUSTED_DEPTH_AGENCIES              # trusted ISC agencies, best first (regions/<name>.json)
 TRUSTED_DEPTH = set(DEPTH_PRIORITY)
-MAG_PRIORITY = [("Mw", None), ("MW", None), ("mb", "ISC"), ("mb", "NEIC"), ("mb", None),
-                ("ML", "NDI"), ("ML", None), ("MS", None), ("Ms", None)]
+MAG_PRIORITY = MAGNITUDE_PRIORITY
 URL = ("https://www.isc.ac.uk/cgi-bin/web-db-run?request=COMPREHENSIVE&out_format=ISF"
        "&searchshape=RECT&bot_lat={bot_lat}&top_lat={top_lat}&left_lon={left_lon}&right_lon={right_lon}"
        "&start_year={y}&start_month=1&start_day=01&start_time=00%3A00%3A00"

@@ -10,7 +10,8 @@ import pandas as pd
 from seis_utils import BOX, COMBINED_CSV, DATA, HERE, depth_class, match_events
 
 RAW = os.path.join(DATA, "gcmt_box_cmtsolution.txt")
-OUT = os.path.join(HERE, "results", "geology")
+from region import RESULTS  # noqa: E402
+OUT = os.path.join(RESULTS, "geology")
 URL = ("https://www.globalcmt.org/cgi-bin/globalcmt-cgi-bin/CMT5/form?itype=ymd&yr=1976&mo=1&day=1&otype=ymd"
        "&oyr=2026&omo=11&oday=15&jyr=1976&jday=1&ojyr=1976&ojday=1&nday=1&lmw=0&umw=10&lms=0&ums=10&lmb=0&umb=10"
        f"&llat={BOX['lat'][0]}&ulat={BOX['lat'][1]}&llon={BOX['lon'][0]}&ulon={BOX['lon'][1]}&lhd=0&uhd=1000"
