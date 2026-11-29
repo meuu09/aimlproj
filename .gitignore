@@ -20,3 +20,12 @@ Him_ides/
 
 # Local assistant notes (not part of the project)
 CLAUDE.md
+
+# Downloaded data for the larger regions (share separately or download again)
+data/himalaya/
+data/japan/
+
+# Japan per-event tables: very large and recreated by the pipeline
+results/japan*/migration/sequence_candidates_20d_20km.csv
+results/japan*/**/events_with_clusters.csv
+results/japan*/**/catalog_M*.csv
