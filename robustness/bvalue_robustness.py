@@ -8,22 +8,23 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
 
-from seis_utils import (CLUSTER_POLY, HERE, b_bootstrap, b_lsq, b_mle, b_shi_bolt_sigma, load_catalog)
+from seis_utils import (PARAMS, CLUSTER_POLY, CLUSTER_LABEL, CLUSTER_POLYS, in_cluster, HERE, b_bootstrap, b_lsq, b_mle, b_shi_bolt_sigma, load_catalog)
 
-OUT = os.path.join(HERE, "results", "robustness")
-START_YEAR, MC_CUT = 1990, 4.4
-CUTOFFS = np.round(np.arange(4.2, 4.81, 0.1), 1)
+from region import RESULTS  # noqa: E402
+OUT = os.path.join(RESULTS, "robustness")
+START_YEAR, MC_CUT = PARAMS["start_year"], PARAMS["mc_cut"]
+CUTOFFS = np.round(PARAMS["cutoff_grid"], 1)
 os.makedirs(OUT, exist_ok=True)
 
 
 def groups(df):
     """Event groups whose b-values are compared."""
-    inside = Path(CLUSTER_POLY).contains_points(df[["longitude", "latitude"]].values)
+    inside = in_cluster(df[["longitude", "latitude"]].values)
     return {"whole region": df,
             "intermediate": df[df.depth_class == "intermediate"],
             "shallow": df[df.depth_class == "shallow"],
-            "Kishtwar outline, all": df[inside],
-            "Kishtwar outline, intermediate": df[inside & (df.depth_class == "intermediate")]}
+            f"{CLUSTER_LABEL}, all": df[inside],
+            f"{CLUSTER_LABEL}, intermediate": df[inside & (df.depth_class == "intermediate")]}
 
 
 def one(m, mc):
@@ -87,7 +88,7 @@ def main():
     plt.tight_layout(); fig.savefig(os.path.join(OUT, "bvalue_vs_cutoff.png"), dpi=200); plt.close(fig)
 
     pd.set_option("display.width", 220)
-    show = tab[tab.group.isin(["whole region", "intermediate", "Kishtwar outline, intermediate"])]
+    show = tab[tab.group.isin(["whole region", "intermediate", f"{CLUSTER_LABEL}, intermediate"])]
     print(show[["catalog", "case", "group", "magnitudes", "N", "b_mle", "sigma_aki", "sigma_shi_bolt",
                 "boot_ci95_low", "boot_ci95_high", "b_lsq", "sample_size"]].round(2).to_string(index=False))
     print("Outputs in", OUT)

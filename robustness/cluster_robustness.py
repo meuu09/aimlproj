@@ -9,11 +9,12 @@ import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from sklearn.cluster import DBSCAN
 
-from seis_utils import (BOX, CLUSTER_POLY, DEEP_MAX, DEEP_MIN, EARTH_R, HERE, load_catalog)
+from seis_utils import (PARAMS, BOX, CLUSTER_POLY, CLUSTER_LABEL, CLUSTER_POLYS, in_cluster, DEEP_MAX, DEEP_MIN, EARTH_R, HERE, load_catalog)
 
-OUT = os.path.join(HERE, "results", "robustness")
-EPS_GRID, MIN_GRID = [15, 20, 30, 45], [3, 4, 5, 6]
-EPS_KM, MIN_EVENTS = 30.0, 4
+from region import RESULTS  # noqa: E402
+OUT = os.path.join(RESULTS, "robustness")
+EPS_GRID, MIN_GRID = PARAMS["eps_grid"], PARAMS["min_grid"]
+EPS_KM, MIN_EVENTS = PARAMS["eps_km"], PARAMS["min_events"]
 N_MC, SEED = 500, 0
 os.makedirs(OUT, exist_ok=True)
 
@@ -38,7 +39,7 @@ def band_share(labels, inside):
 def grid(cat_name, df):
     """Cluster the intermediate events for every radius / minimum-size setting."""
     deep = df[df.depth_class == "intermediate"]
-    inside = Path(CLUSTER_POLY).contains_points(deep[["longitude", "latitude"]].values)
+    inside = in_cluster(deep[["longitude", "latitude"]].values)
     rows = []
     for eps in EPS_GRID:
         for mn in MIN_GRID:
@@ -68,7 +69,7 @@ def monte_carlo(cat_name, df, horiz_default, sigma_scale=1.0, h_fill_scale=1.0, 
     eh = np.where(has_h, df.horizontalError.values, horiz_default * h_fill_scale) * sigma_scale
     lat0, lon0 = df.latitude.values, df.longitude.values
     orig_int = (df.depth_class == "intermediate").values
-    band = orig_int & Path(CLUSTER_POLY).contains_points(np.c_[lon0, lat0])
+    band = orig_int & in_cluster(np.c_[lon0, lat0])
     p_int, p_clu = np.zeros(n), np.zeros(n)
     runs = []
     for k in range(n_runs):

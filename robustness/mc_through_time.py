@@ -10,32 +10,33 @@ import matplotlib.dates as mdates
 
 from matplotlib.path import Path
 
-from seis_utils import (CLUSTER_POLY, HERE, b_mle, b_reliability, load_catalog, max_curv, max_curv_eqcorrscan,
+from seis_utils import (PARAMS, CLUSTER_POLY, CLUSTER_LABEL, CLUSTER_POLYS, in_cluster, HERE, b_mle, b_reliability, load_catalog, max_curv, max_curv_eqcorrscan,
                         mc_gft, mc_mbs, mc_sliding)
 
-OUT = os.path.join(HERE, "results", "robustness")
-WINDOW, STEP, MC_CUT = 50, 10, 4.4
+from region import RESULTS  # noqa: E402
+OUT = os.path.join(RESULTS, "robustness")
+WINDOW, STEP, MC_CUT = PARAMS["mc_window"], PARAMS["mc_step"], PARAMS["mc_cut"]
 os.makedirs(OUT, exist_ok=True)
 
 
 def mc_methods(us, co, nd):
-    """Mc by five methods for each catalog, magnitude type and the Kishtwar outline, 1990 onward (Tasks 24-27)."""
+    """Mc by five methods for each catalog, magnitude type and the cluster outlines, from the start year (Tasks 24-27)."""
     def inside(d):
-        return d[Path(CLUSTER_POLY).contains_points(d[["longitude", "latitude"]].values)]
+        return d[in_cluster(d[["longitude", "latitude"]].values)]
     groups = [("USGS", "all types", us), ("ISC-only rows", "all types", co[co.source == "ISC"]),
               ("USGS + ISC", "all types", co), ("USGS + ISC, duplicates removed", "all types", nd)]
     groups += [("USGS + ISC", t, co[co.magType_norm == t]) for t in ("mb", "ML", "MD", "Mw")]
     groups += [("USGS + ISC, duplicates removed", "mb", nd[nd.magType_norm == "mb"]),
-               ("USGS, Kishtwar outline", "all types", inside(us)), ("USGS + ISC, Kishtwar outline", "mb",
+               (f"USGS, {CLUSTER_LABEL}", "all types", inside(us)), (f"USGS + ISC, {CLUSTER_LABEL}", "mb",
                                                                      inside(co[co.magType_norm == "mb"]))]
     rows = []
     for name, mtype, d in groups:
-        m = d[d.time.dt.year >= 1990].mag.values
+        m = d[d.time.dt.year >= PARAMS["start_year"]].mag.values
         ok = len(m) >= 20
         auth = max_curv_eqcorrscan(m) + 0.4 if ok else np.nan
         frac = np.mean(np.abs(m * 10 - np.round(m * 10)) < 1e-6) if len(m) else np.nan
         b, s, n = b_mle(m, auth) if ok else (np.nan, np.nan, 0)
-        rows.append(dict(catalog=name, magnitudes=mtype, N_1990on=len(m), share_on_0p1_grid=round(frac, 3),
+        rows.append(dict(catalog=name, magnitudes=mtype, N_from_start=len(m), share_on_0p1_grid=round(frac, 3),
                          mc_maxc=max_curv(m) if ok else np.nan, mc_maxc_plus0p4=max_curv(m) + 0.4 if ok else np.nan,
                          mc_authors=auth, mc_gft90=mc_gft(m, level=90), mc_gft95=mc_gft(m, level=95), mc_mbs=mc_mbs(m),
                          N_above_authors_mc=n, b_mle_at_authors_mc=b if n >= 20 else np.nan, b_reliability=b_reliability(n)))
@@ -80,14 +81,14 @@ def main():
         ax.set_ylabel("Magnitude"); ax.grid(alpha=0.2); ax.spines[["top", "right"]].set_visible(False)
     axs[0].legend(fontsize=8, loc="upper right", ncol=2)
     axs[-1].xaxis.set_major_locator(mdates.YearLocator(10)); axs[-1].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    axs[-1].set_xlabel("Time (UTC); dotted line = Mc 4.4 used for rates and b-values")
+    axs[-1].set_xlabel(f"Time (UTC); dotted line = Mc {MC_CUT} used for rates and b-values")
     plt.tight_layout(); fig.savefig(os.path.join(OUT, "mc_through_time.png"), dpi=200); plt.close(fig)
 
     pd.set_option("display.width", 200)
     print(dtab.round(2).to_string(index=False))
     for name, _ in sets:
-        d = tab[(tab.catalog == name) & (tab.t_mid.dt.year >= 1990)]
-        print(f"{name}: windows from 1990, max-curvature Mc {d.mc_maxc.min():.1f}-{d.mc_maxc.max():.1f}, "
+        d = tab[(tab.catalog == name) & (tab.t_mid.dt.year >= PARAMS["start_year"])]
+        print(f"{name}: windows from {PARAMS['start_year']}, max-curvature Mc {d.mc_maxc.min():.1f}-{d.mc_maxc.max():.1f}, "
               f"authors' Mc {d.mc_authors.min():.1f}-{d.mc_authors.max():.1f}; "
               f"share of windows with authors' Mc > {MC_CUT}: {(d.mc_authors > MC_CUT + 1e-9).mean():.0%}")
     print("Outputs in", OUT)
