@@ -7,11 +7,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from seis_utils import (DEPTH_TYPES, DUP_MAX_KM, DUP_MAX_S, HERE, SOLVED_DEPTH, USGS_CSV, close_pairs, haversine_km,
+from seis_utils import (PARAMS, DEPTH_TYPES, DUP_MAX_KM, DUP_MAX_S, HERE, SOLVED_DEPTH, USGS_CSV, close_pairs, haversine_km,
                         load_catalog, match_events, norm_magtype)
 
-OUT = os.path.join(HERE, "results", "qc")
-MC_CUT, START_YEAR = 4.4, 1990
+from region import RESULTS  # noqa: E402
+OUT = os.path.join(RESULTS, "qc")
+MC_CUT, START_YEAR = PARAMS["mc_cut"], PARAMS["start_year"]
 REVIEW_S, REVIEW_KM = 60.0, 150.0
 os.makedirs(OUT, exist_ok=True)
 

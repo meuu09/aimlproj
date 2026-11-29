@@ -8,10 +8,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
 
-from seis_utils import (CLUSTER_POLY, HERE, SOLVED_DEPTH, candidate_sequences, hypo_dist_km, load_catalog,
+from seis_utils import (CLUSTER_POLY, CLUSTER_LABEL, CLUSTER_POLYS, in_cluster, HERE, SOLVED_DEPTH, candidate_sequences, hypo_dist_km, load_catalog,
                         migration_fit, resolve_overlaps)
 
-OUT = os.path.join(HERE, "results", "migration")
+from region import RESULTS  # noqa: E402
+OUT = os.path.join(RESULTS, "migration")
 CATALOGS = [("usgs", "usgs", False), ("combined", "combined", False), ("combined_nodup", "combined", True)]
 DAYS, KMS = [5, 10, 20, 30, 60], [10, 20, 30, 50]
 PAPER = (20, 20)
@@ -21,8 +22,8 @@ os.makedirs(OUT, exist_ok=True)
 
 def populations(df):
     """Event sets searched: Kishtwar outline (intermediate), all intermediate, all solved depths."""
-    inside = Path(CLUSTER_POLY).contains_points(df[["longitude", "latitude"]].values)
-    return {"Kishtwar outline, intermediate": df[inside & (df.depth_class == "intermediate")],
+    inside = in_cluster(df[["longitude", "latitude"]].values)
+    return {f"{CLUSTER_LABEL}, intermediate": df[inside & (df.depth_class == "intermediate")],
             "region, intermediate": df[df.depth_class == "intermediate"],
             "region, all depth classes": df}
 

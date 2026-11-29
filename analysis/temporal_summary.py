@@ -7,17 +7,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from seis_utils import (CATALOG_END, HERE, SOLVED_DEPTH, b_mle, b_reliability, cv_poisson_test, dispersion_index,
+from seis_utils import (PARAMS, report_periods, CATALOG_END, HERE, SOLVED_DEPTH, b_mle, b_reliability, cv_poisson_test, dispersion_index,
                         load_catalog, max_curv_eqcorrscan, poisson_ci)
 
-OUT = os.path.join(HERE, "results", "temporal")
+from region import RESULTS  # noqa: E402
+OUT = os.path.join(RESULTS, "temporal")
 CATALOGS = [("usgs", "usgs", False), ("combined", "combined", False), ("combined_nodup", "combined", True)]
-SCENARIOS = [("M4.4 from 1990 (exploratory)", 4.4, 1990, None),
-             ("M4.9 from 1990 (conservative)", 4.9, 1990, None),
-             ("M4.4 from 2000", 4.4, 2000, None),
-             ("mb 3.9 from 1990 (mb only)", 3.9, 1990, "mb")]
+_MC, _Y0 = PARAMS["mc_cut"], PARAMS["start_year"]     # derived per region (params.json); himachal: 4.4, 1990
+SCENARIOS = [(f"M{_MC:.1f} from {_Y0} (exploratory)", _MC, _Y0, None),
+             (f"M{_MC + 0.5:.1f} from {_Y0} (conservative)", round(_MC + 0.5, 1), _Y0, None),
+             (f"M{_MC:.1f} from {_Y0 + 10}", _MC, _Y0 + 10, None),
+             (f"mb {_MC - 0.5:.1f} from {_Y0} (mb only)", round(_MC - 0.5, 1), _Y0, "mb")]
 POPULATIONS = ["all", "intermediate", "shallow", "uncertain", "deep"]
-DECADES = [(1990, 1999), (2000, 2009), (2010, 2019), (2020, 2026)]
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -59,7 +60,7 @@ def main():
                 ref = full[(full.mag >= thr - 1e-9) & (full.time.dt.year >= y0)]
                 if mtype:
                     sel, ref = sel[sel.magType_norm == mtype], ref[ref.magType_norm == mtype]
-                for a, b in [(y0, 2026)] + [p for p in DECADES if p[0] >= y0]:
+                for a, b in [(y0, 2026)] + report_periods(y0):
                     start = pd.Timestamp(f"{a}-01-01")
                     end = min(pd.Timestamp(f"{b + 1}-01-01"), CATALOG_END)
                     seg = sel[(sel.time >= start) & (sel.time < end)]
@@ -89,7 +90,7 @@ def main():
 def plot(t):
     """Intermediate vs all-event rates per decade with 95 % CIs, one panel per catalog and scenario."""
     sub = t[(t.case == "excluding_fixed") & (t.catalog != "combined_nodup") & (t.period.str[:4] != t.period.str[5:])]
-    sub = sub[sub.period.isin([f"{a}-{b}" for a, b in DECADES])]
+    sub = sub[sub.period.isin({f"{a}-{b}" for _, _, y0, _ in SCENARIOS for a, b in report_periods(y0)})]
     panels = sub[["catalog", "scenario"]].drop_duplicates().values.tolist()
     fig, axs = plt.subplots(1, len(panels), figsize=(4.2 * len(panels), 4.2), sharey=False)
     for ax, (cat, scen) in zip(np.atleast_1d(axs), panels):

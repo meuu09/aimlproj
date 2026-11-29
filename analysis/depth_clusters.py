@@ -7,15 +7,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.cluster import DBSCAN
 
-from seis_utils import (BOX, DEEP_MIN, EARTH_R, SOLVED_DEPTH, b_mle, case_label, case_name, cv, load_catalog,
+from seis_utils import (PARAMS, BOX, DEEP_MIN, EARTH_R, SOLVED_DEPTH, b_mle, case_label, case_name, cv, load_catalog,
                         parse_args, results_base, xy_km)
 
 ARGS = parse_args("DBSCAN clusters per depth group")
 INCLUDE_FIXED, CATALOG = ARGS.include_fixed, ARGS.catalog
 OUT = os.path.join(results_base(ARGS), case_name(ARGS), "depth_clusters")
 CASE_LABEL = case_label(ARGS) + " | all years"
-EPS_KM, MIN_EVENTS = 30.0, 4
-MC_CUT = 4.4
+EPS_KM, MIN_EVENTS = PARAMS["eps_km"], PARAMS["min_events"]
+MC_CUT = PARAMS["mc_cut"]
 PROFILE_AZ = 127.0
 GROUPS = [("intermediate", "#c62828"), ("uncertain", "#757575"), ("shallow", "#1565c0"), ("deep", "#000000")]
 os.makedirs(OUT, exist_ok=True)

@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from matplotlib.path import Path
 
-from seis_utils import (CLUSTER_POLY, DEEP_MIN, b_lsq, b_mle, b_reliability, candidate_sequences, case_label,
+from seis_utils import (PARAMS, CLUSTER_POLY, DEEP_MIN, b_lsq, b_mle, b_reliability, candidate_sequences, case_label,
                         case_name, cv, hypo_dist_km, interevent_days, load_catalog, max_curv_eqcorrscan,
                         migration_fit, parse_args, resolve_overlaps, results_base, xy_km)
 
@@ -18,8 +18,8 @@ CASE = case_name(ARGS)
 USED = "all depths" if INCLUDE_FIXED else "solved depths"
 CASE_LABEL = case_label(ARGS)
 OUT = os.path.join(results_base(ARGS), CASE, "kishtwar")
-START_YEAR = 1990
-MC_CUT = 4.4
+START_YEAR = PARAMS["start_year"]
+MC_CUT = PARAMS["mc_cut"]
 MAG_WORD = "mostly mb" if CATALOG == "usgs" else "mixed types: mb, ML, MD, Mw"
 SEQ_DAYS, SEQ_KM, SEQ_MIN_EVENTS = 20, 20, 3
 os.makedirs(OUT, exist_ok=True)

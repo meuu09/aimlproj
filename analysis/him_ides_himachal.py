@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-from seis_utils import (BOX, CATALOG_END, DEEP_MAX, LONG_CLASS, SOLVED_DEPTH, b_lsq, b_mle, b_reliability, case_label,
+from seis_utils import (PARAMS, report_periods, BOX, CATALOG_END, DEEP_MAX, LONG_CLASS, SOLVED_DEPTH, b_lsq, b_mle, b_reliability, case_label,
                         case_name, cv, interevent_days, load_catalog, max_curv, max_curv_eqcorrscan, parse_args,
                         poisson_ci, results_base, xy_km)
 
@@ -17,8 +17,8 @@ CASE = case_name(ARGS)
 USED = "all depths" if INCLUDE_FIXED else "solved depths"
 CASE_LABEL = case_label(ARGS)
 OUT = os.path.join(results_base(ARGS), CASE)
-START_YEAR = 1990
-MC_CUT = 4.4
+START_YEAR = PARAMS["start_year"]
+MC_CUT = PARAMS["mc_cut"]
 MAG_WORD = "mostly mb" if CATALOG == "usgs" else "mixed types: mb, ML, MD, Mw"
 os.makedirs(OUT, exist_ok=True)
 
@@ -187,7 +187,7 @@ ax.set_title((f"Solved depths only, M≥{MC_CUT} (N={len(cat)}); fixed/unflagged
 fig.colorbar(p, ax=ax, shrink=0.5, label="Depth (km)"); ax.view_init(elev=22, azim=-65)
 plt.tight_layout(); save(fig, "Fig5_3D_hypocentres.png"); plt.close(fig)
 
-periods = [(1990, 1999), (2000, 2009), (2010, 2019), (2020, 2026)]
+periods = report_periods(START_YEAR)
 rows = []
 for a, b_ in periods:
     seg = raw[(raw.time.dt.year >= a) & (raw.time.dt.year <= b_)]
