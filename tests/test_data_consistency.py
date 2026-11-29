@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 import seis_utils as su
+from region import ISC_MIN_MAG, PREFERRED_MAG_AGENCY
 
 need = pytest.mark.skipif(not (os.path.exists(su.COMBINED_CSV) and os.path.exists(su.USGS_CSV)),
                           reason="data files not present")
@@ -25,7 +26,13 @@ def test_combined_keeps_every_usgs_event_once():
     us = pd.read_csv(su.USGS_CSV)
     co = pd.read_csv(su.COMBINED_CSV, dtype={"isc_id": str})
     assert co.id.is_unique
-    assert set(us.id) <= set(co.id)
+    missing = set(us.id) - set(co.id)
+    if PREFERRED_MAG_AGENCY:          # only events listed as below the cutoff on the preferred agency's magnitude
+        dropped = pd.read_csv(os.path.join(su.DATA, "dropped_below_preferred_cutoff.csv"))
+        assert (dropped.mag < ISC_MIN_MAG).all()
+        assert missing == set(dropped.id) & set(us.id)
+    else:
+        assert not missing
     assert co.isc_id.dropna().is_unique
 
 

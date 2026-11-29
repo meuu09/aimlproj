@@ -188,6 +188,8 @@ def main():
     lines.append("")
 
     m = co[co.source == "USGS+ISC"].copy()
+    if "usgs_mag" in m:          # region with a preferred magnitude agency: compare the original USGS values
+        m["mag"], m["magType"] = m.usgs_mag, m.usgs_magType
     m["dmag"] = m.mag - m.isc_mag
     m["same_magType"] = m.magType.str.lower() == m.isc_magType.str.lower()
     cols = ["id", "isc_id", "time", "match_dt_s", "match_dist_km", "mag", "magType", "isc_mag", "isc_magType",

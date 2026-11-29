@@ -4,6 +4,7 @@ import os
 import numpy as np
 import pandas as pd
 
+from region import ISC_MIN_MAG, PREFERRED_MAG_AGENCY
 from seis_utils import (BOX, COMBINED_CSV, DATA, DEPTH_TYPES, SOLVED_DEPTH, USGS_CSV, flag_duplicates,
                         match_events, norm_magtype)
 
@@ -60,6 +61,10 @@ def main():
             k = isc.loc[mm.ib]
             r.update(isc_id=k.isc_id, source="USGS+ISC", match_dt_s=mm.dt_s, match_dist_km=mm.dist_km,
                      isc_mag=k.mag, isc_magType=k.magType)
+            if PREFERRED_MAG_AGENCY:                   # keep the USGS value, use the preferred agency's if it has one
+                r.update(usgs_mag=u.mag, usgs_magType=u.magType)
+                if k.mag_author == PREFERRED_MAG_AGENCY and pd.notna(k.mag):
+                    r.update(mag=k.mag, magType=k.magType, mag_source=f"ISC:{k.mag_author}")
             usgs_solved = u.depth_type in SOLVED_DEPTH and (u.depthError or 0) > 0
             if not usgs_solved and k.depth_type == "from location":
                 r.update(usgs_time=u.time, usgs_latitude=u.latitude, usgs_longitude=u.longitude,
@@ -67,13 +72,19 @@ def main():
                 r.update(isc_origin(k))
         rows.append(r)
     for j, k in isc.iterrows():
-        if j in matched_isc or pd.isna(k.mag):
+        if j in matched_isc or pd.isna(k.mag) or (ISC_MIN_MAG is not None and k.mag < ISC_MIN_MAG):
             continue
         r = dict(id=f"isc{k.isc_id}", mag=k.mag, magType=k.magType, mag_source=f"ISC:{k.mag_author}",
                  source="ISC", isc_id=k.isc_id, place=k.region)
         r.update(isc_origin(k))
         rows.append(r)
-    out = pd.DataFrame(rows, columns=COLS)
+    out = pd.DataFrame(rows, columns=COLS + (["usgs_mag", "usgs_magType"] if PREFERRED_MAG_AGENCY else []))
+    if PREFERRED_MAG_AGENCY and ISC_MIN_MAG is not None:          # the cutoff applies to the magnitude actually used
+        low = out.mag < ISC_MIN_MAG
+        print(f"matched events dropped, {PREFERRED_MAG_AGENCY} magnitude below {ISC_MIN_MAG:g}: {int(low.sum())}")
+        out[low][["id", "isc_id", "usgs_mag", "usgs_magType", "mag", "magType"]].to_csv(
+            os.path.join(DATA, "dropped_below_preferred_cutoff.csv"), index=False)
+        out = out[~low]
     out["magType_norm"] = norm_magtype(out.magType)
     out["t"] = pd.to_datetime(out.time, utc=True, format="ISO8601")
     out = out.sort_values("t", kind="stable").drop(columns="t").reset_index(drop=True)

@@ -6,7 +6,7 @@ import sys
 import time
 import urllib.request
 
-from region import (BOX as REGION_BOX, CATALOG_END, CATALOG_START, DATA, HERE, MAGNITUDE_PRIORITY,  # study region: set HIM_REGION
+from region import (BOX as REGION_BOX, CATALOG_END, CATALOG_START, DATA, HERE, ISC_MIN_MAG, MAGNITUDE_PRIORITY,  # study region: set HIM_REGION
                     TRUSTED_DEPTH_AGENCIES)
 
 RAW = os.path.join(DATA, "isc_raw")
@@ -18,12 +18,24 @@ YEARS = range(int(CATALOG_START[:4]), int(CATALOG_END[:4]) + 1)
 DEPTH_PRIORITY = TRUSTED_DEPTH_AGENCIES              # trusted ISC agencies, best first (regions/<name>.json)
 TRUSTED_DEPTH = set(DEPTH_PRIORITY)
 MAG_PRIORITY = MAGNITUDE_PRIORITY
+# Agencies whose magnitudes have a blank type column (JMA). Read only if the region lists ["untyped", agency].
+UNTYPED_AGENCIES = {a for t, a in MAGNITUDE_PRIORITY if t == "untyped"}
 URL = ("https://www.isc.ac.uk/cgi-bin/web-db-run?request=COMPREHENSIVE&out_format=ISF"
        "&searchshape=RECT&bot_lat={bot_lat}&top_lat={top_lat}&left_lon={left_lon}&right_lon={right_lon}"
        "&start_year={y}&start_month=1&start_day=01&start_time=00%3A00%3A00"
        "&end_year={y}&end_month=12&end_day=31&end_time=23%3A59%3A59"
        "&req_mag_type=Any&req_mag_agcy=Any&include_magnitudes=on&include_headers=on&include_comments=on")
 ORIGIN_RE = re.compile(r"^\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}")
+
+
+if ISC_MIN_MAG is not None:                           # ISC returns events with any magnitude at or above this
+    URL += f"&min_mag={ISC_MIN_MAG:g}"
+RAW_SUFFIX = "" if ISC_MIN_MAG is None else f"_M{ISC_MIN_MAG:g}"      # filtered files never mix with full ones
+
+
+def raw_path(year):
+    """Raw ISF file of one year."""
+    return os.path.join(RAW, f"isc_isf_{year}{RAW_SUFFIX}.txt")
 
 
 def fnum(s):
@@ -37,7 +49,7 @@ def fnum(s):
 
 def download(year):
     """Download one year of the ISF bulletin into data/isc_raw/ (skips existing files)."""
-    path = os.path.join(RAW, f"isc_isf_{year}.txt")
+    path = raw_path(year)
     if os.path.exists(path) and os.path.getsize(path) > 0:
         return path
     for attempt in range(4):
@@ -87,6 +99,11 @@ def parse(path):
             last_origin["prime"] = True; continue
         if mode == "origin" and "DEPTH_QUALITY=" in line and last_origin is not None:
             last_origin["ehb_quality"] = line.split("DEPTH_QUALITY=")[1].strip(" )"); continue
+        if mode == "mag" and line.startswith("     ") and UNTYPED_AGENCIES:
+            tok = line.split()
+            if len(tok) >= 3 and fnum(tok[0]) is not None and tok[-2] in UNTYPED_AGENCIES:
+                ev["mags"].append(dict(type="untyped", mag=fnum(tok[0]), author=tok[-2]))
+            continue
         if mode == "mag" and line.strip() and not line.startswith(" "):
             tok = line.split()
             if len(tok) >= 4 and fnum(tok[1]) is not None:
@@ -133,13 +150,13 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     years = [int(args[0])] if args else YEARS
     for y in ([] if parse_only else years):
-        if not os.path.exists(os.path.join(RAW, f"isc_isf_{y}.txt")):
+        if not os.path.exists(raw_path(y)):
             download(y)
             print(f"{y}: downloaded", flush=True)
             time.sleep(3)
     events, origins = [], []
     for y in YEARS:
-        p = os.path.join(RAW, f"isc_isf_{y}.txt")
+        p = raw_path(y)
         if not os.path.exists(p):
             continue
         for ev in parse(p):
