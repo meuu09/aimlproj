@@ -1,0 +1,12 @@
+catalog,magnitudes,N_from_start,share_on_0p1_grid,mc_maxc,mc_maxc_plus0p4,mc_authors,mc_gft90,mc_gft95,mc_mbs,N_above_authors_mc,b_mle_at_authors_mc,b_reliability
+USGS,all types,18769,1.0,4.4,4.800000000000001,4.4,4.6,,5.1,11875,1.0835667899849202,reliable (N>=50)
+ISC-only rows,all types,84901,1.0,3.0,3.4,4.4,3.8,,3.7,722,1.2517389857650636,reliable (N>=50)
+USGS + ISC,all types,103626,1.0,3.0,3.4,3.9,3.0,4.3,4.4,22247,0.8514917654592817,reliable (N>=50)
+"USGS + ISC, duplicates removed",all types,101766,1.0,3.0,3.4,3.9,3.0,4.3,4.4,21934,0.8503294055849974,reliable (N>=50)
+USGS + ISC,mb,5313,1.0,3.6,4.0,3.9,4.6,,4.5,2763,0.8017074685142378,reliable (N>=50)
+USGS + ISC,ML,1,1.0,,,,,,,0,,not reported (N<20)
+USGS + ISC,MD,717,1.0,4.7,5.1000000000000005,4.9,,,4.7,356,0.920838806179617,reliable (N>=50)
+USGS + ISC,Mw,514,1.0,3.6,4.0,3.9,,,3.4,261,0.40431910032726476,reliable (N>=50)
+"USGS + ISC, duplicates removed",mb,5200,1.0,3.6,4.0,3.9,4.6,,4.5,2707,0.7999422736788372,reliable (N>=50)
+"USGS, HDBSCAN cluster outlines",all types,5954,1.0,4.4,4.800000000000001,4.4,4.5,,5.0,3805,1.1191564820980509,reliable (N>=50)
+"USGS + ISC, HDBSCAN cluster outlines",mb,778,1.0,4.3,4.7,4.4,,,4.4,216,1.8502486802978824,reliable (N>=50)
