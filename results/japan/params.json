@@ -1,0 +1,65 @@
+{
+ "region": "japan",
+ "values": {
+  "hdbscan_fraction": 0.03,
+  "hdbscan_min_samples": 10,
+  "mc_cut": 3.9,
+  "start_year": 1990,
+  "eps_km": 20.0,
+  "min_events": 4,
+  "eps_grid": [
+   10,
+   15,
+   20,
+   30
+  ],
+  "min_grid": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "cutoff_grid": [
+   3.7,
+   3.8,
+   3.9,
+   4.0,
+   4.1,
+   4.2,
+   4.3
+  ],
+  "mc_window": 100,
+  "mc_step": 20
+ },
+ "rules": {
+  "mc_cut": "authors' Mc (max curvature + 0.4) of combined catalog events in the last 15 years",
+  "start_year": "first 5-year block from which every later block has authors' Mc <= mc_cut + 0.1",
+  "min_events": "2 x 2 dimensions (DBSCAN rule of thumb)",
+  "eps_km": "knee of the 3rd-neighbour distance curve of intermediate-depth events, to 5 km, 10-60 km",
+  "grids": "centred on the derived values",
+  "mc_window": "100 events if the combined catalog has >= 2000, else 50"
+ },
+ "evidence": {
+  "mc": {
+   "catalog": "combined",
+   "usgs_mc_authors_plus_0p4": 4.4,
+   "n_recent": 39926,
+   "recent_from": "2011-11-15",
+   "mc_authors_plus_0p4": 3.9,
+   "mc_wiemer_wyss_mode": 3.0,
+   "mc_goodness_of_fit_90": 3.0,
+   "blocks_file": "mc_blocks_combined.csv",
+   "start_year_by_rule": 2015
+  },
+  "eps": {
+   "n_intermediate": 6887,
+   "knee_km": 17.7,
+   "median_kdist_km": 5.2,
+   "p90_kdist_km": 11.9
+  }
+ },
+ "notes": [
+  "authors' Mc (3.9) and goodness-of-fit Mc (3.0) differ by more than 0.5",
+  "start_year set to 1990 instead of the derived 2015. Exception to the derived rule: after 1985-89 only the block holding the 2011 Tohoku sequence exceeds the cutoff, and only 11 March to December 2011 is incomplete."
+ ]
+}

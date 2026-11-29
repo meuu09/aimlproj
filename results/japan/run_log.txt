@@ -1,0 +1,32 @@
+run_all.py  started 2026-11-29 19:36:37
+          ok     4.9s  -m fetch.fetch_isc_bulletin --parse-only
+          ok     9.9s  -m catalog.build_combined_catalog
+          ok     3.1s  -m analysis.tune_parameters
+          ok     2.4s  -m analysis.define_clusters
+          ok     8.1s  -m catalog.catalog_qc
+          ok    28.5s  -m robustness.mc_through_time
+          ok     3.7s  -m fetch.fetch_focal_mechanisms
+          ok     3.6s  -m analysis.him_ides_himachal
+          ok     2.8s  -m analysis.depth_clusters
+          ok     4.3s  -m analysis.him_ides_himachal --include-fixed
+          ok     3.6s  -m analysis.depth_clusters --include-fixed
+          ok     4.8s  -m analysis.him_ides_himachal --catalog combined
+          ok    19.7s  -m analysis.depth_clusters --catalog combined
+          ok     5.0s  -m analysis.him_ides_himachal --catalog combined --include-fixed
+          ok    23.8s  -m analysis.depth_clusters --catalog combined --include-fixed
+          ok     5.0s  -m analysis.him_ides_himachal --catalog combined --drop-duplicates
+          ok    19.1s  -m analysis.depth_clusters --catalog combined --drop-duplicates
+          ok     5.0s  -m analysis.him_ides_himachal --catalog combined --drop-duplicates --include-fixed
+          ok    22.6s  -m analysis.depth_clusters --catalog combined --drop-duplicates --include-fixed
+          ok    92.1s  -m analysis.temporal_summary
+          ok  6472.0s  -m analysis.migration_search
+          ok     6.1s  -m analysis.clustering_checks
+          ok     9.4s  -m robustness.bvalue_robustness
+          ok   964.3s  -m robustness.cluster_robustness_per_cluster
+          ok    13.2s  -m robustness.depth_sensitivity
+          ok     4.2s  -m analysis.cluster_summaries
+          ok     3.5s  -m analysis.cluster_bvalues
+          ok     3.0s  -m pytest -q tests --ignore=tests/test_data_consistency.py
+          ok     2.8s  -m pytest -q tests/test_data_consistency.py
+          ok     0.5s  -m tools.write_manifest
+finished: 30 ok, 0 failed or skipped

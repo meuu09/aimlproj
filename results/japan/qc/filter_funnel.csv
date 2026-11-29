@@ -1,0 +1,7 @@
+catalog,case,in_file,in_box_with_mag,after_start_year,after_duplicates,after_depth_filter,M>=4.4,M>=4.4_intermediate,all_intermediate,M>=4.4_shallow,all_shallow,M>=4.4_uncertain,all_uncertain,M>=4.4_deep,all_deep
+usgs,excluding_fixed,21945,21945,18769,18769,8340,8111,1121,1223,4776,4816,2214,2301,0,0
+usgs,including_fixed,21945,21945,18769,18769,18769,18006,1710,1850,9610,9667,6686,7252,0,0
+combined,excluding_fixed,119554,119519,103626,103626,76409,18550,1630,6089,15805,67188,1115,3131,0,1
+combined,including_fixed,119554,119519,103626,103626,103626,22247,1640,6099,16250,67667,4357,29859,0,1
+combined (duplicates removed),excluding_fixed,119554,119519,103626,101766,75110,18349,1626,6071,15611,65921,1112,3117,0,1
+combined (duplicates removed),including_fixed,119554,119519,103626,101766,101766,21934,1636,6081,16056,66400,4242,29284,0,1

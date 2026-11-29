@@ -1,0 +1,6 @@
+location_source,N_solved,depthError_missing,depthError_zero_or_negative,depthError_median,depthError_p95,depthError_gt_50km,horizontalError_missing,horizontalError_median
+ISC:JMA,50297,0,0,2.0,4.0,0,18641,1.1
+ISC:ISC,21616,0,0,8.5,19.6,3,0,9.5
+USGS,7431,34,0,7.8,24.9,27,2961,7.0
+ISC:ISC-EHB,4518,0,0,1.6,4.4,0,0,8.4
+ISC:NEIC,543,0,0,11.5,15.7,2,0,8.4
