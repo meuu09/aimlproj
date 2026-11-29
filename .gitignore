@@ -1,5 +1,5 @@
 # Python environment (465 MB, machine-specific; recreate with `python -m venv .venv`)
-.venv/
+.venv*/
 
 # Claude Code local state
 .claude/
