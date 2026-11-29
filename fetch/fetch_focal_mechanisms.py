@@ -19,16 +19,34 @@ URL = ("https://www.globalcmt.org/cgi-bin/globalcmt-cgi-bin/CMT5/form?itype=ymd&
 
 
 def download():
-    """Save the CMTSOLUTION text (HTML tags removed) unless it already exists."""
+    """Save the CMTSOLUTION text of every result page (HTML tags removed) unless the file already exists."""
     if os.path.exists(RAW):
         return
-    html = urllib.request.urlopen(URL, timeout=120).read().decode("utf-8", "replace")
-    open(RAW, "w", encoding="utf-8").write(re.sub(r"<[^>]*>", "", html))
+    url, blocks = URL, []
+    while url:                                   # the server pages its results and links "More solutions"
+        html = urllib.request.urlopen(url, timeout=120).read().decode("utf-8", "replace")
+        block = re.search(r"CMTSOLUTION format\s*<br>\s*<pre>(.*?)</pre>", html, re.S | re.I)
+        if not block:
+            raise SystemExit(f"Global CMT page without a result block, nothing saved: {url}")
+        blocks.append(re.sub(r"<[^>]*>", "", block.group(1)))
+        more = re.search(r'href="([^"]+)"[^>]*>\s*More solutions', html, re.I)
+        url = more.group(1) if more else None
+    open(RAW, "w", encoding="utf-8").write("\n".join(blocks))
+    print(f"downloaded {len(blocks)} result page(s)")
+
+
+def check_complete(text, n_parsed):
+    """Stop on a saved file that is a single page of a longer result, or that has unparsed events."""
+    if "More solutions" in text:
+        raise SystemExit(f"{RAW} holds only the first result page; delete it and run again with --download")
+    n_events = len(re.findall(r"^event name:", text, re.M))
+    if n_parsed != n_events:
+        raise SystemExit(f"parsed {n_parsed} of {n_events} events in {RAW}")
 
 
 def parse(text):
     """One dict per CMTSOLUTION block: PDE hypocentre line plus centroid and moment tensor (dyne-cm)."""
-    head = re.compile(r"^\s*([A-Z]{3,4})\s*(\d{4})\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+(-?[\d.]+)"
+    head = re.compile(r"^\s*([A-Z]{3,4})?\s*((?:19|20)\d{2})\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+(-?[\d.]+)"
                       r"\s+(-?[\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)")
     rows, cur = [], None
     for line in text.splitlines():
@@ -37,7 +55,7 @@ def parse(text):
             p = h.groups()
             cur = dict(pde_time=pd.Timestamp(int(p[1]), int(p[2]), int(p[3]), int(p[4]), int(p[5]))
                        + pd.Timedelta(seconds=float(p[6])), pde_latitude=float(p[7]), pde_longitude=float(p[8]),
-                       pde_depth=float(p[9]), pde_mb=float(p[10]), pde_ms=float(p[11]), hypocentre_agency=p[0])
+                       pde_depth=float(p[9]), pde_mb=float(p[10]), pde_ms=float(p[11]), hypocentre_agency=p[0] or "")
             rows.append(cur)
         elif cur is not None and ":" in line:
             k, v = [s.strip() for s in line.split(":", 1)]
@@ -80,7 +98,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     if "--parse-only" not in sys.argv:
         download()
-    rows = parse(open(RAW, encoding="utf-8").read())
+    text = open(RAW, encoding="utf-8").read()
+    rows = parse(text)
+    check_complete(text, len(rows))
     out = []
     for r in rows:
         m = [float(r[k]) for k in ("Mrr", "Mtt", "Mpp", "Mrt", "Mrp", "Mtp")]
