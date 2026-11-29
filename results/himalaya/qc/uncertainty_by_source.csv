@@ -1,0 +1,6 @@
+location_source,N_solved,depthError_missing,depthError_zero_or_negative,depthError_median,depthError_p95,depthError_gt_50km,horizontalError_missing,horizontalError_median
+ISC:NDI,2402,120,0,12.8,134.9,282,43,10.5
+ISC:ISC,1708,0,0,6.5,15.1,1,0,6.6
+USGS,1107,17,0,8.6,31.7,5,624,8.1
+ISC:ISC-EHB,373,0,0,1.9,6.1,0,0,6.0
+ISC:NEIC,330,0,0,11.3,22.9,0,0,11.2

@@ -1,0 +1,143 @@
+usgs_id,isc_id,time,dt_s,dist_km,usgs_mag,usgs_magType,isc_mag,isc_magType,same_mag_type,dmag,usgs_depth,usgs_depth_type,isc_depth,isc_depth_type,isc_location_agency,competing_isc_candidates,competing_usgs_candidates,decision
+usp00094e7,1541774,1999-03-13T06:04:00.810Z,0.88,50.6,4.4,mb,3.8,mb,True,0.6,33.0,operator assigned,4.6,from location,ISC,0,0,"questionable: kept, check by hand"
+usp00060g3,208389,1993-09-16T20:42:54.620Z,0.99,50.4,4.4,mb,4.3,mb,True,0.1,33.0,operator assigned,11.0,operator assigned,ISC,0,0,consistent: kept
+usp0005rtq,240514,1993-04-26T20:03:06.200Z,0.97,51.2,4.4,mb,4.4,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000atkb,2936453,2001-11-27T13:47:04.340Z,0.16,55.8,3.7,mb,4.1,mb,True,-0.4,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0008fuu,1076424,1998-02-12T02:40:29.130Z,0.31,55.3,4.6,mb,4.2,mb,True,0.4,33.0,operator assigned,36.0,operator assigned,ISC,0,0,consistent: kept
+us7000mr80,641572580,2024-06-08T18:17:19.165Z,1.3,51.0,4.0,mb,3.6,mb,True,0.4,10.714,from location,23.2,from location,ISC,0,0,consistent: kept
+us2000dxsa,611875120,2018-04-10T11:47:02.780Z,1.49,50.3,3.6,mb,3.8,MW,False,-0.2,32.94,from location,32.9,from location,NEIC,0,0,consistent: kept
+usp0004p79,338879,1991-03-18T15:17:49.710Z,0.89,53.5,4.0,mb,3.9,mb,True,0.1,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0003fku,436838,1988-05-02T13:26:19.550Z,0.51,55.6,3.8,mb,4.0,mb,True,-0.2,94.7,unknown,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0007ecb,951659,1996-03-05T17:07:31.710Z,1.09,52.9,3.8,mb,3.9,mb,True,-0.1,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000bfuq,6121609,2002-11-01T22:55:22.900Z,0.96,54.4,4.1,mb,3.9,mb,True,0.2,33.0,operator assigned,25.0,operator assigned,ISC,0,0,consistent: kept
+usp0003z0k,396303,1989-08-28T19:08:55.990Z,0.65,56.3,3.9,mb,3.9,mb,True,0.0,33.0,operator assigned,19.0,operator assigned,ISC,0,0,consistent: kept
+us1000f21r,612146497,2018-06-20T04:08:59.880Z,1.84,51.4,4.4,mb,4.0,MW,False,0.4,38.3,from location,16.2,from location,ISC,0,0,consistent: kept
+usp000bq3r,6582047,2003-02-06T14:58:45.840Z,0.95,55.9,3.6,mb,3.7,mb,True,-0.1,33.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000e1kh,7772197,2005-10-11T10:27:51.860Z,1.86,51.9,3.9,mb,4.2,mb,True,-0.3,10.0,operator assigned,22.0,operator assigned,ISC,0,0,consistent: kept
+usp000195w,642685,1980-07-30T05:30:48.200Z,1.53,53.7,4.5,mb,4.5,mb,True,0.0,33.0,operator assigned,19.0,operator assigned,ISC,0,0,consistent: kept
+usp0009m80,1727557,2000-01-16T16:13:51.040Z,2.18,51.6,3.5,mb,3.7,mb,True,-0.2,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000af54,2746292,2001-05-18T19:26:15.890Z,0.68,59.4,4.0,mb,3.9,mb,True,0.1,33.0,operator assigned,24.7,from location,ISC,0,0,consistent: kept
+usp0006h8f,161136,1994-08-20T21:11:31.710Z,2.0,53.4,4.5,mb,4.5,mb,True,0.0,33.0,operator assigned,31.0,operator assigned,ISC,0,0,consistent: kept
+usp000e1a0,8314528,2005-10-08T23:55:40.220Z,1.64,55.3,3.4,mb,3.8,mb,True,-0.4,10.0,operator assigned,21.0,operator assigned,ISC,0,0,consistent: kept
+usp0007knc,973376,1996-07-03T07:10:15.930Z,1.1,58.1,4.1,mb,4.0,mb,True,0.1,33.0,operator assigned,37.0,operator assigned,ISC,0,0,consistent: kept
+usp00023yk,556001,1984-04-27T23:16:27.170Z,0.51,61.6,4.9,mb,4.3,mb,True,0.6,33.0,operator assigned,35.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+usp000g1xy,13493272,2008-03-21T04:22:39.240Z,1.75,55.5,3.6,mb,3.6,mb,True,0.0,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000fsg3,13265499,2007-11-13T17:51:00.140Z,1.96,54.9,4.2,mb,3.4,mb,True,0.8,35.0,operator assigned,26.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+usp0004rry,332528,1991-05-17T17:04:31.630Z,1.12,59.4,3.8,mb,3.7,mb,True,0.1,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0007cru,946901,1996-02-11T17:41:18.600Z,0.38,63.2,4.0,mb,4.0,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000fysu,10718212,2008-02-12T22:49:01.090Z,2.08,54.8,3.6,mb,3.5,mb,True,0.1,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0007p24,982827,1996-08-25T21:46:08.620Z,2.0,55.5,4.5,mb,4.0,mb,True,0.5,33.0,operator assigned,41.0,operator assigned,ISC,0,0,consistent: kept
+us2000g00w,612288092,2018-07-08T04:13:25.170Z,2.63,52.5,3.6,mb,3.6,MW,False,0.0,10.0,operator assigned,12.0,operator assigned,ISC,0,0,consistent: kept
+us10003isb,608097944,2015-09-16T14:52:12.070Z,2.92,51.1,4.2,mb,3.7,mb,True,0.5,7.48,from location,7.5,from location,NEIC,0,0,consistent: kept
+usp00063pv,198091,1993-11-14T13:20:37.670Z,2.17,55.3,4.4,mb,4.7,mb,True,-0.3,33.0,operator assigned,16.0,operator assigned,ISC,0,0,consistent: kept
+usp000c1zq,6994343,2003-07-08T12:30:36.140Z,0.56,63.6,3.9,mb,3.9,mb,True,0.0,33.0,operator assigned,6.0,from location,ISC,0,0,consistent: kept
+usp000e143,8314437,2005-10-08T06:01:03.320Z,2.44,54.7,4.4,mb,3.9,mb,True,0.5,10.0,operator assigned,21.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+us7000tuax,646948392,2026-10-22T15:18:54.986Z,3.43,50.2,4.4,mb,4.1,mb,True,0.3,10.0,operator assigned,0.0,operator assigned,IDC,0,0,consistent: kept
+usp0007f6e,954904,1996-03-23T16:07:34.230Z,3.43,51.1,4.0,mb,4.0,mb,True,0.0,33.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp00052sg,303086,1992-02-08T01:48:17.340Z,3.49,51.1,4.3,mb,4.3,mb,True,0.0,33.0,operator assigned,18.0,operator assigned,ISC,0,0,consistent: kept
+usp0003sr3,409592,1989-03-08T07:21:26.040Z,3.19,52.8,4.5,mb,4.5,mb,True,0.0,33.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000fwv6,13336033,2008-01-16T23:33:34.610Z,2.83,54.8,3.6,mb,3.7,mb,True,-0.1,10.0,operator assigned,16.0,operator assigned,ISC,0,0,consistent: kept
+usp0007kne,973378,1996-07-03T07:15:42.960Z,3.01,54.1,4.0,mb,4.0,mb,True,0.0,33.0,operator assigned,37.0,operator assigned,ISC,0,0,consistent: kept
+usp000e1ag,8173334,2005-10-09T01:34:33.710Z,2.11,58.6,3.3,mb,3.7,mb,True,-0.4,10.0,operator assigned,21.0,operator assigned,ISC,0,0,consistent: kept
+usp000gn2z,12072539,2008-11-06T14:34:19.930Z,1.58,61.3,3.7,mb,3.6,mb,True,0.1,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+us10002m90,607317274,2015-06-28T23:57:15.530Z,1.91,60.1,4.7,mb,4.6,mb,True,0.1,10.0,operator assigned,24.3,from location,ISC,0,0,consistent: kept
+usp000fqtm,13244494,2007-10-18T05:54:42.400Z,2.32,58.4,4.7,ml,3.7,mb,False,1.0,10.0,unknown,8.6,from location,ISC,0,0,consistent: kept
+usp00034vq,466238,1987-05-10T05:10:40.050Z,3.51,52.6,4.6,mb,4.7,mb,True,-0.1,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000drd2,7548680,2005-05-22T22:12:59.080Z,2.29,59.2,3.6,mb,3.8,mb,True,-0.2,43.8,from location,43.8,from location,NEIC,0,0,consistent: kept
+usp0007m5c,975543,1996-07-17T05:23:47.620Z,2.21,59.8,4.3,mb,4.5,mb,True,-0.2,33.0,operator assigned,36.9,from location,ISC-EHB,0,0,consistent: kept
+usp000c58s,7064363,2003-08-18T09:37:25.790Z,0.58,68.2,4.5,mb,4.5,mb,True,0.0,33.0,operator assigned,18.0,operator assigned,ISC,1,0,"questionable: kept, check by hand"
+usp000eded,10697450,2006-04-01T11:12:47.430Z,3.31,54.6,3.9,mb,3.7,mb,True,0.2,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000gc9v,11480008,2008-07-16T02:20:18.510Z,0.12,71.8,3.5,mb,3.7,mb,True,-0.2,10.0,operator assigned,14.0,operator assigned,ISC,0,0,consistent: kept
+usp000byj0,6856667,2003-05-30T10:27:52.020Z,1.96,62.7,3.9,mb,3.9,mb,True,0.0,47.6,from location,47.6,from location,NEIC,0,0,consistent: kept
+usp000e1af,8173333,2005-10-09T01:27:40.530Z,3.12,58.2,3.9,mb,4.0,mb,True,-0.1,10.0,operator assigned,22.0,operator assigned,ISC,0,0,consistent: kept
+usp0004jcr,347981,1990-12-20T05:46:49.120Z,1.63,66.1,4.2,mb,4.3,mb,True,-0.1,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0005xre,225481,1993-07-31T19:29:21.770Z,2.51,62.2,4.4,mb,4.4,mb,True,0.0,33.0,operator assigned,60.6,from location,ISC,0,0,consistent: kept
+usp000g6ak,11160902,2008-05-12T14:16:25.860Z,3.16,59.1,4.1,mb,3.9,mb,True,0.2,10.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000e232,7772356,2005-10-17T22:41:04.580Z,3.61,57.2,3.5,mb,4.1,mb,True,-0.6,10.0,operator assigned,34.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+usp000d01g,7370893,2004-07-12T17:58:51.590Z,4.57,52.7,4.0,mb,3.7,mb,True,0.3,10.0,operator assigned,15.0,from location,NDI,0,0,consistent: kept
+usp000g4xj,11264130,2008-04-26T20:15:57.440Z,4.4,54.2,3.9,mb,3.4,mb,True,0.5,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+us7000ck3c,619574589,2020-11-23T13:36:04.648Z,4.91,51.9,4.5,mb,3.7,mb,True,0.8,27.68,from location,8.2,from location,ISC,0,0,"questionable: kept, check by hand"
+usp0008afe,1051878,1997-11-11T03:47:09.840Z,4.76,52.8,4.0,mb,4.2,mb,True,-0.2,102.5,from location,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000bfz9,6123001,2002-11-03T08:48:10.810Z,4.81,52.7,4.7,mb,4.1,mb,True,0.6,31.4,constrained by depth phases,22.3,from location,ISC,0,0,"questionable: kept, check by hand"
+usp000asx4,2932350,2001-11-15T00:04:11.760Z,4.29,56.2,3.5,mb,3.9,mb,True,-0.4,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000akx3,2974960,2001-08-06T06:23:29.050Z,4.55,55.0,4.4,mb,4.0,mb,True,0.4,33.0,operator assigned,63.9,from location,ISC,0,0,consistent: kept
+usp0007wb4,1008149,1997-01-25T07:43:15.520Z,3.06,63.0,3.7,mb,3.7,mb,True,0.0,100.0,operator assigned,50.0,operator assigned,ISC,0,0,consistent: kept
+usp0008be6,1055056,1997-11-27T16:55:52.110Z,2.44,66.1,4.2,mb,4.1,mb,True,0.1,33.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000262p,549892,1984-07-29T16:37:08.130Z,5.47,51.4,4.5,mb,4.5,mb,True,0.0,43.8,from location,30.0,operator assigned,ISC,0,0,consistent: kept
+us10006acy,609303127,2016-08-01T13:38:32.850Z,2.33,67.2,4.5,mb,3.9,mb,True,0.6,35.06,from location,20.2,from location,ISC,0,0,"questionable: kept, check by hand"
+usp00058zs,286738,1992-06-12T11:45:34.430Z,2.79,65.6,4.8,mb,4.8,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0005g3n,270648,1992-10-31T01:56:05.240Z,1.16,73.9,4.4,mb,4.4,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0000ha1,711058,1976-07-12T03:12:48.000Z,3.86,60.7,4.8,mb,4.8,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000ewnu,11122329,2006-11-05T08:09:46.480Z,5.75,51.5,3.7,mb,3.8,mb,True,-0.1,10.0,unknown,20.0,operator assigned,ISC,0,0,consistent: kept
+us6000pi9m,642702625,2025-01-07T00:11:50.965Z,5.31,53.8,4.2,mb,4.2,mb,True,0.0,10.0,operator assigned,0.0,operator assigned,IDC,0,0,consistent: kept
+usp000gfsp,11908973,2008-08-28T03:58:40.270Z,5.04,55.4,3.7,mb,3.8,mb,True,-0.1,10.0,operator assigned,18.0,operator assigned,ISC,0,0,consistent: kept
+usp0001qzj,589220,1982-11-18T06:02:29.170Z,0.18,79.8,4.8,mb,4.8,mb,True,0.0,33.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000b8bw,3792092,2002-07-18T23:24:20.490Z,5.79,52.4,3.9,mb,3.6,MW,False,0.3,33.0,operator assigned,82.1,from location,ISC,0,0,consistent: kept
+usp0009zsw,1910975,2000-09-06T07:19:13.500Z,5.77,53.5,3.7,mb,4.1,mb,True,-0.4,105.4,from location,105.4,from location,NEIC,0,0,consistent: kept
+usp0009m7p,1727529,2000-01-16T12:00:59.110Z,1.25,76.4,4.0,mb,3.7,mb,True,0.3,33.0,operator assigned,26.0,operator assigned,ISC,0,0,consistent: kept
+usp000g1jv,13489688,2008-03-16T01:36:39.520Z,5.18,57.4,4.2,mb,3.9,mb,True,0.3,121.3,from location,121.3,from location,NEIC,0,0,consistent: kept
+usp000611v,209974,1993-09-25T23:24:36.470Z,4.67,60.2,4.5,mb,4.5,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000e313,8093558,2005-10-28T18:12:48.060Z,5.9,54.3,3.3,mb,4.0,mb,True,-0.7,10.0,operator assigned,27.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+usp0009mnb,1727028,2000-01-25T16:37:33.930Z,4.34,62.7,4.3,mb,4.0,mb,True,0.3,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000bewr,3809662,2002-10-20T06:49:58.290Z,3.42,67.4,3.5,mb,3.9,mb,True,-0.4,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp00081jg,1024715,1997-05-01T06:25:38.050Z,4.43,62.3,3.5,mb,3.6,mb,True,-0.1,33.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+us7000cryp,619617042,2020-12-17T18:16:48.782Z,3.3,68.3,3.8,mb,3.9,mb,True,-0.1,10.0,operator assigned,10.0,from location,ISC,0,0,consistent: kept
+us7000j0hw,625477934,2022-12-27T19:38:12.218Z,4.48,63.7,4.0,mb,3.2,MW,False,0.8,24.596,from location,10.8,from location,ISC,0,0,consistent: kept
+usp000c4cs,7057331,2003-08-07T21:54:17.100Z,3.63,68.1,3.8,mb,3.7,mb,True,0.1,10.0,operator assigned,25.0,operator assigned,ISC,0,0,consistent: kept
+us10002bhg,607634761,2015-05-12T13:02:17.180Z,5.02,62.3,4.0,mb,3.8,mb,True,0.2,10.0,operator assigned,3.7,from location,ISC,0,0,consistent: kept
+usp0007bjx,943632,1996-01-23T07:06:54.900Z,3.87,68.6,4.5,mb,4.5,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000d0ns,7374557,2004-07-22T03:31:05.970Z,6.78,54.5,3.9,mb,3.6,mb,True,0.3,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000g32w,11263612,2008-04-04T02:32:42.730Z,3.43,71.3,3.5,mb,3.1,mb,True,0.4,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0002f32,525698,1985-05-22T13:57:56.670Z,5.66,60.9,5.0,mb,5.1,mb,True,-0.1,33.0,operator assigned,14.3,from location,ISC,0,0,consistent: kept
+usp0007e96,951234,1996-03-03T05:02:01.050Z,1.1,83.9,3.9,mb,3.9,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000hbsz,14603937,2010-04-23T00:02:33.690Z,4.9,65.6,4.6,mb,4.0,mb,True,0.6,102.1,unknown,102.1,from location,NEIC,0,0,"questionable: kept, check by hand"
+us6000kwk9,626677337,2023-07-29T20:44:18.157Z,4.49,68.4,4.0,mb,3.6,mb,True,0.4,10.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000fw5e,13329411,2008-01-07T04:08:38.880Z,5.55,63.1,3.4,mb,3.4,mb,True,0.0,35.0,operator assigned,9.0,from location,ISC,0,0,consistent: kept
+usp000e1a4,7772134,2005-10-09T00:41:16.690Z,6.22,60.2,3.3,mb,3.8,mb,True,-0.5,10.0,operator assigned,22.0,operator assigned,ISC,0,0,consistent: kept
+usp00003xf,755783,1973-10-25T02:52:03.300Z,7.25,56.3,4.1,mb,4.1,mb,True,0.0,105.0,unknown,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000004y,764887,1973-01-14T11:39:25.100Z,5.78,63.8,4.0,mb,4.4,mb,True,-0.4,90.0,unknown,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000dmm9,8301658,2005-04-08T10:47:04.920Z,5.04,68.0,3.7,mb,3.5,mb,True,0.2,10.0,operator assigned,26.0,operator assigned,ISC,0,0,consistent: kept
+usp000eav2,9579798,2006-02-25T18:51:12.470Z,1.45,87.0,3.6,mb,3.2,mb,True,0.4,10.0,unknown,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000bj3q,6137667,2002-11-21T05:39:54.870Z,2.19,84.0,3.5,mb,3.6,mb,True,-0.1,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000d2tx,7392640,2004-08-25T02:22:51.380Z,2.15,85.4,4.5,mb,4.0,mb,True,0.5,33.2,from location,33.2,from location,NEIC,0,0,consistent: kept
+usp000ef92,8480377,2006-04-22T16:06:44.620Z,9.04,51.0,3.8,mb,4.0,mb,True,-0.2,79.4,from location,79.4,from location,NEIC,0,0,consistent: kept
+usp000716m,96181,1995-07-30T12:54:10.190Z,2.12,85.8,4.3,mb,4.3,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000g7bj,11533567,2008-05-20T19:10:20.060Z,7.43,59.3,3.7,mb,3.7,mb,True,0.0,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000cnun,7301637,2004-03-01T17:59:04.890Z,9.35,50.2,4.0,mb,4.0,mb,True,0.0,93.9,from location,93.9,from location,NEIC,0,0,consistent: kept
+us6000q522,643110977,2025-04-10T05:12:27.380Z,7.08,61.9,4.2,mb,4.2,mb,True,0.0,10.0,operator assigned,0.0,operator assigned,IDC,0,0,consistent: kept
+usp0004y27,317062,1991-10-20T03:34:30.860Z,6.0,67.7,4.3,mb,4.3,mb,True,0.0,33.0,operator assigned,32.0,operator assigned,ISC,0,0,consistent: kept
+usp000d0xu,7376285,2004-07-27T00:10:21.620Z,8.43,55.7,4.1,mb,4.0,mb,True,0.1,75.7,from location,16.6,from location,ISC,0,0,consistent: kept
+usp0004fs1,353586,1990-10-14T16:13:24.020Z,7.21,62.1,4.3,mb,4.5,mb,True,-0.2,143.2,from location,27.0,operator assigned,ISC,0,0,consistent: kept
+usp0001gjg,610182,1981-10-19T10:46:18.310Z,5.95,68.5,4.5,mb,4.5,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+us10002cg5,607635748,2015-05-27T07:30:58.810Z,2.13,87.8,4.4,mb,4.3,mb,True,0.1,10.0,operator assigned,15.4,from location,ISC,1,1,"questionable: kept, check by hand"
+us7000rl4c,644879835,2025-12-27T23:21:18.423Z,7.83,60.1,4.3,mb,4.3,mb,True,0.0,10.0,operator assigned,0.0,operator assigned,IDC,0,0,consistent: kept
+us6000py3e,642975143,2025-03-11T07:09:05.483Z,6.4,67.9,4.1,mb,4.1,mb,True,0.0,10.0,operator assigned,0.0,operator assigned,IDC,0,0,consistent: kept
+usp000g6zz,11277014,2008-05-16T18:07:33.170Z,5.55,72.2,3.5,mb,3.5,mb,True,0.0,10.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000fey4,12689096,2007-06-27T03:31:49.690Z,9.77,51.2,3.7,mb,3.3,mb,True,0.4,147.0,from location,147.0,from location,NEIC,0,0,consistent: kept
+usp0001xhm,569912,1983-08-09T02:59:39.560Z,6.47,67.8,4.3,mb,4.4,mb,True,-0.1,126.7,from location,10.0,operator assigned,ISC,0,0,consistent: kept
+usp0009ekv,1656036,1999-09-18T16:30:04.740Z,2.98,85.4,4.3,mb,4.1,mb,True,0.2,33.0,operator assigned,8.5,from location,NDI,0,0,consistent: kept
+usp0007vb2,1004536,1997-01-02T03:52:31.650Z,5.6,73.1,3.5,mb,3.9,mb,True,-0.4,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000bhza,6136209,2002-11-19T04:30:35.870Z,4.57,86.2,3.6,mb,3.9,mb,True,-0.3,150.0,operator assigned,150.0,operator assigned,ISC,0,0,consistent: kept
+usp0000s5y,689332,1977-12-21T02:08:10.000Z,6.53,77.3,5.1,mb,5.0,mb,True,0.1,33.0,operator assigned,26.0,operator assigned,ISC,0,0,consistent: kept
+usp000egcs,8647636,2006-05-06T00:31:59.940Z,6.69,76.9,3.6,mb,3.8,mb,True,-0.2,10.0,unknown,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0006cup,173960,1994-05-20T10:13:53.050Z,5.84,83.2,4.3,mb,4.3,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+us7000g9pj,621746941,2022-01-06T18:29:13.484Z,6.17,81.8,4.4,mb,4.3,mb,True,0.1,10.0,operator assigned,10.0,operator assigned,ISC,0,0,consistent: kept
+usp000gj2e,11911534,2008-10-01T06:38:52.780Z,6.75,78.9,3.6,mb,3.5,mb,True,0.1,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0002scj,502214,1986-03-28T18:05:46.770Z,5.54,85.7,4.2,mb,4.6,mb,True,-0.4,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+us20007dve,609914899,2016-10-07T04:52:38.250Z,7.11,78.8,4.0,mb,3.9,mb,True,0.1,10.0,operator assigned,8.9,from location,ISC,0,0,consistent: kept
+usp000ed70,10612850,2006-03-29T10:56:56.910Z,9.32,68.1,3.7,mb,3.6,mb,True,0.1,45.0,unknown,10.0,operator assigned,ISC,0,0,consistent: kept
+us7000jk0f,625919573,2023-03-15T06:11:33.118Z,8.96,70.4,4.3,mb,3.7,mb,True,0.6,10.0,operator assigned,22.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+usp000a8bw,3008886,2001-01-25T00:39:19.900Z,6.8,83.2,4.4,mb,3.8,mb,True,0.6,33.0,operator assigned,8.9,from location,ISC,0,0,"questionable: kept, check by hand"
+usp0004f7f,358056,1990-09-30T19:29:53.500Z,7.09,82.1,4.0,mb,4.0,mb,True,0.0,33.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000e1jg,7995394,2005-10-10T21:53:24.080Z,8.16,78.7,3.1,mb,3.1,mb,True,0.0,10.0,operator assigned,22.0,operator assigned,ISC,0,0,consistent: kept
+usp000ghs3,11911091,2008-09-26T14:29:00.610Z,9.72,71.9,3.8,mb,3.4,mb,True,0.4,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp0006und,115153,1995-03-24T08:12:39.960Z,8.45,79.6,4.5,mb,4.3,mb,True,0.2,33.0,operator assigned,105.0,from location,ISC,0,0,consistent: kept
+usp000d7d3,7423810,2004-10-31T07:07:13.270Z,6.19,92.0,3.6,mb,3.5,mb,True,0.1,10.0,operator assigned,35.0,operator assigned,ISC,0,0,consistent: kept
+usp000eqcj,9081222,2006-08-06T19:52:12.870Z,15.23,53.2,3.9,mb,3.6,mb,True,0.3,148.6,from location,148.6,from location,NEIC,0,0,"questionable: kept, check by hand"
+us6000pmqj,642751364,2025-01-28T05:05:43.908Z,8.18,89.2,4.1,mb,4.8,MW,False,-0.7,10.0,operator assigned,0.0,operator assigned,IDC,0,0,consistent: kept
+usp0004d3m,358840,1990-08-08T07:56:18.210Z,9.81,84.3,4.0,mb,4.7,mb,True,-0.7,201.2,from location,35.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+usp000e65g,8181837,2005-12-15T01:19:56.780Z,10.48,84.5,4.0,mb,3.6,mb,True,0.4,10.0,unknown,44.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+us2000j2xb,614575431,2018-12-23T19:35:20.200Z,8.07,96.8,5.0,mb,4.4,mb,True,0.6,10.0,operator assigned,10.0,operator assigned,ISC,0,0,"questionable: kept, check by hand"
+usp000e8bs,8185275,2006-01-17T06:00:26.580Z,11.29,86.4,3.9,mb,3.8,mb,True,0.1,90.4,from location,90.4,from location,NEIC,0,0,"questionable: kept, check by hand"
+usp000fmcx,12957219,2007-09-04T01:38:14.470Z,14.9,93.0,3.8,mb,3.6,mb,True,0.2,103.8,from location,103.8,from location,NEIC,0,0,"questionable: kept, check by hand"
+us6000u1j7,646779780,2026-10-10T22:38:58.000Z,19.82,93.6,3.8,ms_vx,3.3,mb,False,0.5,0.0,operator assigned,0.0,operator assigned,IDC,0,0,"questionable: kept, check by hand"

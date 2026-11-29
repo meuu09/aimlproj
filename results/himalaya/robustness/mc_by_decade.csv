@@ -1,0 +1,19 @@
+catalog,decade,N,mc_maxc,mc_authors,N_M_ge_4p4
+USGS (mostly mb),1970,385,4.8,4.9,339
+USGS (mostly mb),1980,545,4.5,4.9,454
+USGS (mostly mb),1990,965,4.6,4.9,513
+USGS (mostly mb),2000,2642,3.7,3.9,945
+USGS (mostly mb),2010,1298,4.2,4.4,699
+USGS (mostly mb),2020,1027,4.3,4.4,553
+"USGS + ISC, mb only",1970,425,4.8,4.9,362
+"USGS + ISC, mb only",1980,568,4.5,4.9,451
+"USGS + ISC, mb only",1990,1438,3.9,3.9,488
+"USGS + ISC, mb only",2000,4320,3.7,3.9,751
+"USGS + ISC, mb only",2010,4045,3.6,3.9,658
+"USGS + ISC, mb only",2020,2960,3.5,3.9,508
+"USGS + ISC, all types (mixed scales)",1970,499,4.8,4.9,434
+"USGS + ISC, all types (mixed scales)",1980,643,4.5,4.9,499
+"USGS + ISC, all types (mixed scales)",1990,1858,3.9,3.9,540
+"USGS + ISC, all types (mixed scales)",2000,7662,3.6,3.9,976
+"USGS + ISC, all types (mixed scales)",2010,5111,3.6,3.9,741
+"USGS + ISC, all types (mixed scales)",2020,4570,3.5,3.9,570

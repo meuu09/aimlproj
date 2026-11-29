@@ -1,0 +1,85 @@
+scenario,catalog,cluster,runs,n_cluster_events,share_median,fragments_median,dropped_median,recovered_50_share,recovered_70_share,recovered_80_share,recovered_90_share
+errors as 1 sigma,combined,1,500,107,0.9719626168224299,1.0,3.0,1.0,1.0,1.0,0.998
+errors as 1 sigma,combined,2,500,89,0.9438202247191011,1.0,4.0,1.0,1.0,1.0,0.934
+errors as 1 sigma,combined,3,500,73,0.9452054794520548,1.0,4.0,1.0,1.0,1.0,0.972
+errors as 1 sigma,combined,4,500,41,0.975609756097561,1.0,1.0,1.0,1.0,1.0,0.986
+errors as 1 sigma,combined,5,500,32,0.9375,1.0,2.0,1.0,1.0,0.996,0.764
+errors as 1 sigma,combined,6,500,27,0.9629629629629629,1.0,1.0,1.0,1.0,1.0,0.852
+errors as 1 sigma,combined,7,500,10,1.0,1.0,0.0,0.998,0.994,0.982,0.87
+errors as 1 sigma,combined_nodup,1,500,107,0.9719626168224299,1.0,3.0,1.0,1.0,1.0,1.0
+errors as 1 sigma,combined_nodup,2,500,89,0.9438202247191011,1.0,4.0,1.0,1.0,1.0,0.938
+errors as 1 sigma,combined_nodup,3,500,73,0.9452054794520548,1.0,4.0,1.0,1.0,1.0,0.962
+errors as 1 sigma,combined_nodup,4,500,41,0.975609756097561,1.0,1.0,1.0,1.0,1.0,0.992
+errors as 1 sigma,combined_nodup,5,500,32,0.9375,1.0,2.0,1.0,0.998,0.994,0.772
+errors as 1 sigma,combined_nodup,6,500,27,0.9629629629629629,1.0,1.0,1.0,1.0,0.998,0.822
+errors as 1 sigma,combined_nodup,7,500,10,1.0,1.0,0.0,1.0,0.996,0.976,0.882
+errors as 1 sigma,usgs,1,500,29,0.8620689655172413,1.0,1.0,1.0,0.942,0.66,0.32
+errors as 1 sigma,usgs,2,500,37,0.9459459459459459,1.0,2.0,1.0,1.0,0.994,0.824
+errors as 1 sigma,usgs,3,500,35,0.9428571428571428,1.0,2.0,1.0,1.0,0.996,0.782
+errors as 1 sigma,usgs,4,500,24,0.9583333333333334,1.0,1.0,1.0,1.0,1.0,0.98
+errors as 1 sigma,usgs,5,500,19,0.5263157894736842,2.0,1.0,0.692,0.404,0.28,0.17
+errors as 1 sigma,usgs,6,500,17,0.8235294117647058,2.0,1.0,1.0,0.99,0.716,0.342
+errors as 1 sigma,usgs,7,500,5,0.0,0.0,0.0,0.14,0.052,0.052,0.0
+errors as 90 % bounds,combined,1,500,107,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined,2,500,89,0.9887640449438202,1.0,1.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined,3,500,73,0.9863013698630136,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined,4,500,41,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined,5,500,32,0.96875,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined,6,500,27,1.0,1.0,0.0,1.0,1.0,1.0,0.998
+errors as 90 % bounds,combined,7,500,10,1.0,1.0,0.0,1.0,1.0,1.0,0.956
+errors as 90 % bounds,combined_nodup,1,500,107,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined_nodup,2,500,89,0.9887640449438202,1.0,1.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined_nodup,3,500,73,0.9863013698630136,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined_nodup,4,500,41,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,combined_nodup,5,500,32,0.96875,1.0,0.0,1.0,0.998,0.998,0.996
+errors as 90 % bounds,combined_nodup,6,500,27,1.0,1.0,0.0,1.0,1.0,1.0,0.994
+errors as 90 % bounds,combined_nodup,7,500,10,1.0,1.0,0.0,1.0,1.0,1.0,0.97
+errors as 90 % bounds,usgs,1,500,29,0.8275862068965517,1.0,0.0,1.0,0.972,0.658,0.382
+errors as 90 % bounds,usgs,2,500,37,1.0,1.0,0.0,1.0,1.0,0.998,0.986
+errors as 90 % bounds,usgs,3,500,35,0.9714285714285714,1.0,0.0,1.0,1.0,1.0,0.996
+errors as 90 % bounds,usgs,4,500,24,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+errors as 90 % bounds,usgs,5,500,19,0.5263157894736842,2.0,0.0,0.87,0.376,0.308,0.242
+errors as 90 % bounds,usgs,6,500,17,0.8235294117647058,2.0,0.0,1.0,1.0,0.926,0.382
+errors as 90 % bounds,usgs,7,500,5,0.0,0.0,0.0,0.052,0.026,0.026,0.0
+errors understated x2,combined,1,500,107,0.8785046728971962,1.0,13.0,1.0,1.0,0.992,0.198
+errors understated x2,combined,2,500,89,0.8202247191011236,1.0,15.0,1.0,0.994,0.6,0.012
+errors understated x2,combined,3,500,73,0.821917808219178,1.0,12.0,1.0,0.998,0.722,0.03
+errors understated x2,combined,4,500,41,0.8780487804878049,1.0,4.0,1.0,1.0,0.942,0.37
+errors understated x2,combined,5,500,32,0.75,1.0,7.0,1.0,0.792,0.322,0.044
+errors understated x2,combined,6,500,27,0.8148148148148148,1.0,5.0,1.0,0.968,0.65,0.094
+errors understated x2,combined,7,500,10,0.9,1.0,0.0,0.982,0.88,0.784,0.576
+errors understated x2,combined_nodup,1,500,107,0.8785046728971962,1.0,12.0,1.0,1.0,0.996,0.2
+errors understated x2,combined_nodup,2,500,89,0.8089887640449438,1.0,15.0,1.0,0.992,0.604,0.008
+errors understated x2,combined_nodup,3,500,73,0.821917808219178,1.0,13.0,1.0,0.996,0.716,0.038
+errors understated x2,combined_nodup,4,500,41,0.8780487804878049,1.0,4.0,1.0,1.0,0.954,0.384
+errors understated x2,combined_nodup,5,500,32,0.78125,1.0,7.0,1.0,0.82,0.348,0.034
+errors understated x2,combined_nodup,6,500,27,0.8148148148148148,1.0,5.0,1.0,0.954,0.624,0.106
+errors understated x2,combined_nodup,7,500,10,0.9,1.0,0.0,0.992,0.884,0.75,0.558
+errors understated x2,usgs,1,500,29,0.7586206896551724,1.0,4.0,0.974,0.734,0.304,0.022
+errors understated x2,usgs,2,500,37,0.8108108108108109,1.0,7.0,1.0,0.956,0.578,0.048
+errors understated x2,usgs,3,500,35,0.8,1.0,7.0,1.0,0.928,0.6,0.066
+errors understated x2,usgs,4,500,24,0.875,1.0,3.0,1.0,0.988,0.764,0.322
+errors understated x2,usgs,5,500,19,0.5263157894736842,2.0,4.0,0.538,0.208,0.05,0.004
+errors understated x2,usgs,6,500,17,0.7647058823529411,1.0,3.0,0.982,0.756,0.364,0.072
+errors understated x2,usgs,7,500,5,0.2,1.0,0.0,0.224,0.07,0.07,0.002
+missing horizontal error = 2 x median,combined,1,500,107,0.9719626168224299,1.0,3.0,1.0,1.0,1.0,0.998
+missing horizontal error = 2 x median,combined,2,500,89,0.9438202247191011,1.0,4.0,1.0,1.0,1.0,0.934
+missing horizontal error = 2 x median,combined,3,500,73,0.9452054794520548,1.0,4.0,1.0,1.0,1.0,0.972
+missing horizontal error = 2 x median,combined,4,500,41,0.975609756097561,1.0,1.0,1.0,1.0,1.0,0.99
+missing horizontal error = 2 x median,combined,5,500,32,0.9375,1.0,2.0,1.0,1.0,0.996,0.75
+missing horizontal error = 2 x median,combined,6,500,27,0.9629629629629629,1.0,1.0,1.0,1.0,1.0,0.854
+missing horizontal error = 2 x median,combined,7,500,10,1.0,1.0,0.0,1.0,0.98,0.96,0.84
+missing horizontal error = 2 x median,combined_nodup,1,500,107,0.9719626168224299,1.0,3.0,1.0,1.0,1.0,1.0
+missing horizontal error = 2 x median,combined_nodup,2,500,89,0.9438202247191011,1.0,4.0,1.0,1.0,1.0,0.938
+missing horizontal error = 2 x median,combined_nodup,3,500,73,0.9452054794520548,1.0,4.0,1.0,1.0,1.0,0.964
+missing horizontal error = 2 x median,combined_nodup,4,500,41,0.975609756097561,1.0,1.0,1.0,1.0,1.0,0.994
+missing horizontal error = 2 x median,combined_nodup,5,500,32,0.9375,1.0,2.0,1.0,1.0,0.996,0.758
+missing horizontal error = 2 x median,combined_nodup,6,500,27,0.9629629629629629,1.0,1.0,1.0,1.0,0.996,0.814
+missing horizontal error = 2 x median,combined_nodup,7,500,10,1.0,1.0,0.0,1.0,0.988,0.96,0.85
+missing horizontal error = 2 x median,usgs,1,500,29,0.8620689655172413,1.0,1.0,1.0,0.952,0.688,0.332
+missing horizontal error = 2 x median,usgs,2,500,37,0.9459459459459459,1.0,2.0,1.0,1.0,0.992,0.8
+missing horizontal error = 2 x median,usgs,3,500,35,0.9428571428571428,1.0,2.0,1.0,1.0,0.996,0.812
+missing horizontal error = 2 x median,usgs,4,500,24,0.9583333333333334,1.0,1.0,1.0,1.0,1.0,0.97
+missing horizontal error = 2 x median,usgs,5,500,19,0.631578947368421,2.0,1.0,0.674,0.45,0.252,0.12
+missing horizontal error = 2 x median,usgs,6,500,17,0.9411764705882353,1.0,1.0,1.0,0.992,0.848,0.51
+missing horizontal error = 2 x median,usgs,7,500,5,0.2,1.0,0.0,0.144,0.042,0.042,0.002

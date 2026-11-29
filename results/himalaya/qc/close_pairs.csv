@@ -1,0 +1,304 @@
+time_1,id_1,source_1,mag_1,magType_1,mag_source_1,id_2,source_2,mag_2,magType_2,mag_source_2,dt_s,dist_km,eligible,flagged,status_1,status_2,why
+1976-03-04 18:45:36.450,isc716190,ISC,3.7,mb,ISC:NEIS,usp0000fam,USGS,3.7,mb,USGS,6.55,103.4,False,False,kept,kept,farther than 50 km: not eligible
+1977-09-13 20:59:11.020,isc693237,ISC,4.7,mb,ISC:NEIS,usp0000qmz,USGS,4.7,mb,USGS,10.98,127.7,False,False,kept,kept,farther than 50 km: not eligible
+1982-07-16 04:15:25.710,isc595413,ISC,4.2,mb,ISC:ISC,usp0001nf6,USGS,4.2,mb,USGS,4.23,104.1,False,False,kept,kept,farther than 50 km: not eligible
+1986-11-20 13:04:13.770,usp000306w,USGS+ISC,5.1,mb,USGS,isc481119,ISC,5.2,mb,ISC:ISC,50.48,11.3,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+1988-04-02 22:48:58.900,usp0003eku,USGS,4.0,mb,USGS,isc439623,ISC,4.0,mb,ISC:NEIC,1.59,107.3,False,False,kept,kept,farther than 50 km: not eligible
+1988-11-04 04:35:38.750,usp0003nh8,USGS,4.8,mb,USGS,isc419697,ISC,4.8,mb,ISC:ISC,7.25,136.2,False,False,kept,kept,farther than 50 km: not eligible
+1991-10-27 13:19:46.720,isc317903,ISC,3.9,ML,ISC:NDI;NEIC,usp0004yft,USGS,3.9,ml,USGS,9.43,131.8,False,False,kept,kept,farther than 50 km: not eligible
+1993-02-15 08:45:07.030,isc248015,ISC,4.4,mb,ISC:ISC,usp0005n43,USGS+ISC,4.6,mb,USGS,43.48,90.8,False,False,kept,kept,farther than 50 km: not eligible
+1993-07-14 08:22:44.800,usp0005w8a,USGS,4.4,mb,USGS,isc220397,ISC,4.3,mb,ISC:ISC,3.31,110.6,False,False,kept,kept,farther than 50 km: not eligible
+1995-01-30 13:56:38.290,isc127299,ISC,4.0,mb,ISC:NEIC,usp0006s3s,USGS,4.0,mb,USGS,8.68,101.1,False,False,kept,kept,farther than 50 km: not eligible
+1995-09-29 09:47:48.280,isc86458,ISC,4.3,mb,ISC:ISC,usp0007458,USGS,4.4,mb,USGS,6.24,121.9,False,False,kept,kept,farther than 50 km: not eligible
+1996-05-17 17:03:48.280,usp0007hgv,USGS+ISC,4.3,mb,USGS,usp0007hgw,USGS+ISC,4.6,mb,USGS,51.84,26.5,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+1996-05-17 17:04:40.120,usp0007hgw,USGS+ISC,4.6,mb,USGS,usp0007hgx,USGS+ISC,4.3,mb,USGS,59.63,20.5,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+1998-01-13 12:18:04.580,usp0008e8n,USGS+ISC,3.8,mb,USGS,usp0008e8p,USGS+ISC,4.7,mb,USGS,31.88,19.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+1998-07-20 12:31:24.540,usp0008rx5,USGS+ISC,4.2,mb,USGS,usp0008rx7,USGS+ISC,4.3,mb,USGS,30.42,27.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+1999-03-29 00:51:06.700,isc1547616,ISC,1.7,MD,ISC:NDI,isc1547617,ISC,2.7,MD,ISC:NDI,55.3,52.8,False,False,kept,kept,farther than 50 km: not eligible
+1999-04-24 19:48:35.920,usp00096u2,USGS,4.3,mb,USGS,isc1627644,ISC,3.9,mb,ISC:ISC,7.08,101.3,False,False,kept,kept,farther than 50 km: not eligible
+1999-05-11 16:39:19.050,usp00097t0,USGS+ISC,4.4,mb,USGS,isc1676931,ISC,4.1,mb,ISC:ISC,3.71,29.5,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+1999-05-21 19:18:12.600,isc2160447,ISC,3.8,ML,ISC:NDI,isc1681289,ISC,3.1,mb,ISC:ISC,3.34,55.4,False,False,kept,kept,farther than 50 km: not eligible
+1999-09-08 18:08:25.000,isc1718139,ISC,3.7,mb,ISC:ISC,isc2162184,ISC,3.7,ML,ISC:NDI,2.9,80.0,False,False,kept,kept,farther than 50 km: not eligible
+2000-04-09 11:59:58.450,usp0009r22,USGS+ISC,3.5,mb,USGS,usp0009r23,USGS+ISC,4.6,mb,USGS,12.31,3.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2000-07-14 20:26:09.490,usp0009wh4,USGS,3.6,mb,USGS,isc1737816,ISC,4.0,mb,ISC:ISC,6.94,119.6,False,False,kept,kept,farther than 50 km: not eligible
+2001-11-14 10:41:23.130,isc2408026,ISC,4.1,mb,ISC:ISC,usp000asvx,USGS+ISC,4.1,mb,USGS,59.24,62.5,False,False,kept,kept,farther than 50 km: not eligible
+2001-11-14 10:58:12.820,usp000asvz,USGS+ISC,5.4,mb,USGS,usp000asw0,USGS+ISC,5.1,mb,USGS,19.25,16.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2002-02-03 19:09:19.110,usp000axqq,USGS+ISC,3.7,mb,USGS,isc3752019,ISC,3.6,mb,ISC:ISC,13.96,40.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2002-02-12 23:13:55.400,isc3753010,ISC,3.4,mb,ISC:IDC,isc3753008,ISC,3.5,mb,ISC:ISC,27.16,37.3,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2002-02-24 07:38:20.250,usp000az2v,USGS+ISC,3.9,mb,USGS,usp000az2w,USGS+ISC,4.1,mb,USGS,26.22,6.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2002-06-04 14:45:31.270,isc3793310,ISC,3.7,mb,ISC:ISC,isc3793308,ISC,3.8,mb,ISC:ISC,20.66,60.3,False,False,kept,kept,farther than 50 km: not eligible
+2002-12-16 00:47:35.420,isc6258999,ISC,4.3,mb,ISC:ISC,usp000bksm,USGS+ISC,3.8,mb,USGS,34.41,16.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2003-05-24 19:31:52.590,usp000by27,USGS+ISC,4.0,mb,USGS,usp000by28,USGS+ISC,5.1,mwc,USGS,43.25,37.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2003-08-18 09:37:21.000,isc7064362,ISC,4.0,mb,ISC:ISC,usp000c58s,USGS+ISC,4.5,mb,USGS,4.79,60.1,False,False,kept,kept,farther than 50 km: not eligible
+2003-12-15 23:51:29.000,isc7209938,ISC,3.7,mb,ISC:IDC,isc7209940,ISC,4.0,mb,ISC:ISC,24.53,140.1,False,False,kept,kept,farther than 50 km: not eligible
+2004-03-27 18:47:11.950,usp000cr1k,USGS+ISC,5.0,mb,USGS,usp000cr1m,USGS+ISC,6.0,mwb,USGS,16.73,7.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2004-03-27 21:23:41.300,usp000cr23,USGS+ISC,3.8,mb,USGS,usp000cr24,USGS+ISC,4.3,mb,USGS,49.96,5.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2004-04-01 01:43:20.350,isc7324308,ISC,3.4,mb,ISC:ISC,isc8279753,ISC,3.1,ML,ISC:NDI,25.45,40.2,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2005-04-07 21:41:36.520,usp000dmhy,USGS+ISC,5.4,mwc,USGS,usp000dmhz,USGS+ISC,5.1,mb,USGS,32.5,15.7,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-04-08 08:43:15.760,usp000dmkv,USGS,4.1,mb,USGS,isc8301645,ISC,3.8,mb,ISC:ISC,4.85,109.4,False,False,kept,kept,farther than 50 km: not eligible
+2005-04-08 10:45:31.880,usp000dmm8,USGS,3.7,mb,USGS,isc8301657,ISC,3.5,mb,ISC:ISC,6.46,109.3,False,False,kept,kept,farther than 50 km: not eligible
+2005-04-08 11:02:10.890,usp000dmma,USGS,3.8,mb,USGS,isc8301660,ISC,3.5,mb,ISC:ISC,4.08,112.3,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 03:57:19.830,usp000e12f,USGS+ISC,5.9,mb,USGS,usp000e12g,USGS+ISC,5.7,mb,USGS,52.95,86.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 03:58:12.780,usp000e12g,USGS+ISC,5.7,mb,USGS,usp000e12h,USGS+ISC,5.8,mb,USGS,23.5,76.5,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:11:38.320,isc7703082,ISC,4.4,mb,ISC:IDC,isc8314414,ISC,4.5,mb,ISC:IDC,13.67,68.7,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 04:19:33.140,isc7703085,ISC,4.1,mb,ISC:IDC,usp000e12q,USGS+ISC,4.8,mb,USGS,8.82,18.2,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2005-10-08 04:19:33.140,isc7703085,ISC,4.1,mb,ISC:IDC,usp000e12r,USGS+ISC,4.7,mb,USGS,55.13,57.1,False,False,possible duplicate,kept,farther than 50 km: not eligible
+2005-10-08 04:19:41.960,usp000e12q,USGS+ISC,4.8,mb,USGS,usp000e12r,USGS+ISC,4.7,mb,USGS,46.31,45.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:25:26.590,usp000e12u,USGS+ISC,5.0,mb,USGS,usp000e12v,USGS+ISC,5.7,mb,USGS,44.4,9.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:41:13.120,isc7703099,ISC,4.2,mb,ISC:ISC,usp000e131,USGS+ISC,4.5,mb,USGS,13.89,94.3,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 04:46:16.560,usp000e134,USGS+ISC,4.4,mb,USGS,usp000e135,USGS+ISC,4.6,mb,USGS,9.09,53.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:48:34.210,usp000e136,USGS,4.5,mb,USGS,usp000e137,USGS+ISC,4.4,mb,USGS,51.19,23.7,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:49:25.400,usp000e137,USGS+ISC,4.4,mb,USGS,usp000e138,USGS+ISC,4.6,mb,USGS,54.42,11.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:50:19.820,usp000e138,USGS+ISC,4.6,mb,USGS,usp000e139,USGS+ISC,4.5,mb,USGS,33.61,14.3,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:52:10.030,usp000e13a,USGS+ISC,4.5,mb,USGS,usp000e13b,USGS+ISC,4.5,mb,USGS,26.84,53.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:53:59.050,usp000e13c,USGS+ISC,4.5,mb,USGS,usp000e13d,USGS+ISC,4.4,mb,USGS,34.86,48.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:53:59.050,usp000e13c,USGS+ISC,4.5,mb,USGS,usp000e13e,USGS+ISC,4.6,mb,USGS,47.45,78.3,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 04:54:33.910,usp000e13d,USGS+ISC,4.4,mb,USGS,usp000e13e,USGS+ISC,4.6,mb,USGS,12.59,41.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:00:06.400,usp000e13g,USGS+ISC,4.5,mb,USGS,usp000e13h,USGS+ISC,4.7,mb,USGS,14.61,8.5,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:00:06.400,usp000e13g,USGS+ISC,4.5,mb,USGS,usp000e13j,USGS+ISC,5.1,mb,USGS,22.47,66.5,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:00:21.010,usp000e13h,USGS+ISC,4.7,mb,USGS,usp000e13j,USGS+ISC,5.1,mb,USGS,7.86,65.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:00:21.010,usp000e13h,USGS+ISC,4.7,mb,USGS,usp000e13k,USGS+ISC,4.5,mb,USGS,59.76,19.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:00:28.870,usp000e13j,USGS+ISC,5.1,mb,USGS,usp000e13k,USGS+ISC,4.5,mb,USGS,51.9,76.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:08:34.190,usp000e13m,USGS+ISC,4.5,mb,USGS,usp000e13n,USGS+ISC,5.4,mb,USGS,7.33,8.5,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:49:56.450,usp000e13y,USGS+ISC,4.5,mb,USGS,isc8314433,ISC,3.9,mb,ISC:IDC,8.24,67.8,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 05:49:56.450,usp000e13y,USGS+ISC,4.5,mb,USGS,usp000e13z,USGS+ISC,4.8,mb,USGS,24.94,12.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:50:04.690,isc8314433,ISC,3.9,mb,ISC:IDC,usp000e13z,USGS+ISC,4.8,mb,USGS,16.7,66.9,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 05:50:21.390,usp000e13z,USGS+ISC,4.8,mb,USGS,usp000e140,USGS+ISC,4.6,mb,USGS,54.9,26.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 05:51:16.290,usp000e140,USGS+ISC,4.6,mb,USGS,usp000e141,USGS+ISC,4.7,mb,USGS,33.9,7.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 06:00:31.810,isc8314436,ISC,3.7,mb,ISC:ISC,usp000e143,USGS+ISC,4.4,mb,USGS,31.51,83.0,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 06:04:50.610,isc7703126,ISC,4.0,mb,ISC:ISC,usp000e145,USGS+ISC,4.8,mb,USGS,42.68,17.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2005-10-08 06:10:00.560,usp000e147,USGS+ISC,4.5,mb,USGS,usp000e148,USGS+ISC,4.6,mb,USGS,18.93,12.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 06:14:44.370,usp000e14a,USGS+ISC,4.5,mb,USGS,usp000e14b,USGS+ISC,5.3,mb,USGS,41.33,70.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 07:12:55.020,usp000e14s,USGS+ISC,4.0,mb,USGS,usp000e14t,USGS+ISC,4.2,mb,USGS,38.27,27.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 10:04:34.990,usp000e15u,USGS+ISC,3.4,mb,USGS,usp000e15v,USGS+ISC,3.6,mb,USGS,50.27,5.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 10:59:07.310,isc7703185,ISC,3.9,mb,ISC:IDC,usp000e167,USGS+ISC,4.7,mb,USGS,29.75,35.6,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2005-10-08 11:05:34.430,usp000e169,USGS+ISC,3.8,mb,USGS,isc8173219,ISC,4.3,mb,ISC:ISC,32.61,16.0,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2005-10-08 11:20:07.810,usp000e16g,USGS+ISC,4.7,mb,USGS,usp000e16h,USGS+ISC,4.8,mb,USGS,5.18,5.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 11:50:18.300,usp000e16s,USGS+ISC,3.7,mb,USGS,usp000e16t,USGS+ISC,3.7,mb,USGS,41.04,58.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 12:05:31.450,usp000e16x,USGS+ISC,3.6,mb,USGS,usp000e16y,USGS+ISC,4.4,mb,USGS,58.32,10.7,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 13:00:04.070,isc8314477,ISC,4.0,mb,ISC:IDC,isc8314478,ISC,4.0,mb,ISC:IDC,30.22,58.1,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 13:39:35.950,isc7703234,ISC,4.1,mb,ISC:ISC,usp000e17g,USGS+ISC,4.5,mb,USGS,32.45,55.5,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 15:22:40.840,usp000e17v,USGS+ISC,4.3,mb,USGS,usp000e17w,USGS+ISC,4.7,mb,USGS,9.92,33.7,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 15:38:10.190,isc8314489,ISC,4.0,mb,ISC:ISC,isc8314490,ISC,3.9,mb,ISC:ISC,18.68,86.4,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-08 17:11:53.640,usp000e18f,USGS+ISC,3.7,mb,USGS,usp000e18g,USGS+ISC,4.5,mb,USGS,31.46,80.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 18:05:44.630,usp000e18p,USGS+ISC,3.7,mb,USGS,usp000e18q,USGS+ISC,3.8,mb,USGS,30.02,3.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-08 22:53:01.890,usp000e19m,USGS+ISC,3.6,mb,USGS,usp000e19n,USGS+ISC,4.8,mwc,USGS,36.61,20.5,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-09 01:11:59.640,usp000e1a9,USGS+ISC,4.4,mb,USGS,usp000e1aa,USGS+ISC,4.7,mb,USGS,28.99,83.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-09 01:25:15.180,usp000e1ac,USGS+ISC,4.0,mb,USGS,usp000e1ad,USGS+ISC,4.6,mb,USGS,47.7,26.3,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-09 02:22:29.090,usp000e1aq,USGS+ISC,3.8,mb,USGS,usp000e1ar,USGS+ISC,3.5,mb,USGS,17.32,50.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-09 03:44:16.030,usp000e1az,USGS+ISC,3.4,mb,USGS,usp000e1b0,USGS+ISC,3.9,mb,USGS,40.1,10.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-09 03:57:16.520,usp000e1b1,USGS+ISC,4.2,mb,USGS,usp000e1b2,USGS+ISC,3.9,mb,USGS,29.3,72.7,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-09 06:28:21.250,usp000e1bp,USGS+ISC,3.5,mb,USGS,usp000e1bq,USGS+ISC,3.6,mb,USGS,43.68,19.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-09 06:30:59.260,isc7772140,ISC,3.9,mb,ISC:IDC,usp000e1br,USGS+ISC,3.5,mb,USGS,23.47,27.2,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2005-10-09 07:19:12.530,usp000e1bz,USGS+ISC,3.5,mb,USGS,isc8314567,ISC,4.0,mb,ISC:IDC,10.57,64.7,False,False,kept,kept,farther than 50 km: not eligible
+2005-10-09 08:58:47.700,usp000e1cb,USGS+ISC,4.8,mb,USGS,usp000e1cc,USGS+ISC,4.8,mwc,USGS,46.0,17.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2005-10-13 18:46:13.090,isc7703733,ISC,4.0,mb,ISC:IDC,usp000e1rg,USGS+ISC,4.4,mb,USGS,42.38,31.1,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2005-10-19 05:17:11.310,usp000e27f,USGS,4.3,mb,USGS,usp000e27g,USGS,4.7,mb,USGS,8.97,6.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2006-02-19 21:18:54.670,usp000ead8,USGS+ISC,3.6,mb,USGS,usp000ead9,USGS+ISC,3.8,mb,USGS,36.2,7.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2006-03-19 02:48:54.750,usp000ecen,USGS+ISC,4.4,mb,USGS,usp000ecep,USGS+ISC,4.9,mwc,USGS,5.45,5.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2007-01-20 17:51:09.600,usp000f32x,USGS+ISC,4.4,mb,USGS,usp000f32y,USGS+ISC,4.6,mb,USGS,35.58,8.3,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2007-05-07 00:04:05.550,usp000fbdy,USGS+ISC,4.1,mb,USGS,usp000fbdz,USGS+ISC,4.5,mb,USGS,24.82,27.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2007-05-25 03:13:52.480,usp000fcpp,USGS+ISC,3.7,mb,USGS,usp000fcpq,USGS+ISC,3.6,mb,USGS,32.79,13.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2007-06-17 23:55:06.360,usp000fe8n,USGS,3.8,mb,USGS,isc12682316,ISC,3.9,mb,ISC:ISC,0.0,0.0,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2007-10-13 14:31:42.230,usp000fqfb,USGS,3.4,mb,USGS,isc13241342,ISC,3.5,mb,ISC:ISC,4.59,101.0,False,False,kept,kept,farther than 50 km: not eligible
+2007-12-09 10:51:37.400,isc13285829,ISC,2.4,ML,ISC:NDI,isc13285830,ISC,2.1,ML,ISC:NDI,40.3,34.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2008-01-10 06:49:36.320,usp000fwd1,USGS+ISC,3.9,mb,USGS,isc13331573,ISC,3.7,mb,ISC:ISC,46.86,8.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2008-01-11 23:41:56.220,isc14258826,ISC,4.0,mb,ISC:ISC,usp000fwgs,USGS+ISC,4.9,mb,USGS,7.01,11.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2008-01-26 12:41:37.400,isc13342306,ISC,3.2,mb,ISC:IDC,isc13342307,ISC,3.2,mb,ISC:IDC,35.99,46.7,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2008-03-20 22:46:33.130,isc13493081,ISC,4.2,mb,ISC:IDC,isc13493082,ISC,4.0,mb,ISC:IDC,54.91,28.2,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2008-03-20 22:47:28.040,isc13493082,ISC,4.0,mb,ISC:IDC,isc13493083,ISC,4.2,mb,ISC:IDC,32.23,73.5,False,False,possible duplicate,kept,farther than 50 km: not eligible
+2008-03-20 22:48:00.270,isc13493083,ISC,4.2,mb,ISC:IDC,isc13493086,ISC,3.9,mb,ISC:ISC,45.78,64.2,False,False,kept,kept,farther than 50 km: not eligible
+2008-03-20 22:48:46.050,isc13493086,ISC,3.9,mb,ISC:ISC,isc13493087,ISC,3.9,mb,ISC:IDC,58.34,65.6,False,False,kept,possible duplicate,farther than 50 km: not eligible
+2008-03-20 22:49:44.390,isc13493087,ISC,3.9,mb,ISC:IDC,usp000g1w5,USGS+ISC,5.0,mb,USGS,13.3,69.7,False,False,possible duplicate,kept,farther than 50 km: not eligible
+2008-03-20 22:49:44.390,isc13493087,ISC,3.9,mb,ISC:IDC,usp000g1w6,USGS+ISC,5.2,mb,USGS,46.02,47.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2008-03-20 22:49:57.690,usp000g1w5,USGS+ISC,5.0,mb,USGS,usp000g1w6,USGS+ISC,5.2,mb,USGS,32.72,23.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-03-20 23:29:00.540,usp000g1wj,USGS+ISC,3.8,mb,USGS,usp000g1wk,USGS+ISC,3.8,mb,USGS,42.56,20.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-03-20 23:54:25.440,usp000g1wq,USGS+ISC,4.3,mb,USGS,usp000g1wr,USGS+ISC,4.8,mb,USGS,36.45,7.8,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-03-21 00:48:11.770,usp000g1x2,USGS+ISC,4.3,mb,USGS,usp000g1x3,USGS+ISC,4.7,mb,USGS,36.07,39.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-03-21 01:03:17.050,usp000g1x4,USGS+ISC,4.0,mb,USGS,usp000g1x5,USGS+ISC,3.9,mb,USGS,38.72,1.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-03-21 13:59:00.400,usp000g1z9,USGS+ISC,3.4,mb,USGS,usp000g1zb,USGS+ISC,3.6,mb,USGS,55.53,36.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-03-24 15:28:43.690,usp000g28f,USGS+ISC,3.9,mb,USGS,usp000g28h,USGS+ISC,4.2,mb,USGS,52.03,50.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-03-29 16:11:41.560,isc13499446,ISC,3.9,mb,ISC:ISC,usp000g2n3,USGS,3.5,mb,USGS,0.0,0.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2008-05-16 16:47:35.100,usp000g6zq,USGS+ISC,3.5,mb,USGS,usp000g6zr,USGS+ISC,4.3,mb,USGS,47.44,28.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-06-15 17:34:57.360,usp000g9r8,USGS,3.7,mb,USGS,isc11686344,ISC,3.6,mb,ISC:ISC,9.11,118.8,False,False,kept,kept,farther than 50 km: not eligible
+2008-08-10 17:57:20.300,usp000gecb,USGS+ISC,4.5,mb,USGS,usp000gecc,USGS+ISC,4.8,mwc,USGS,3.6,21.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-08-25 13:47:24.410,isc11908757,ISC,3.7,mb,ISC:ISC,isc11908758,ISC,4.0,mb,ISC:ISC,24.26,30.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2008-08-25 15:09:14.730,isc11908773,ISC,3.2,mb,ISC:IDC,isc12581390,ISC,3.8,mb,ISC:ISC,43.58,35.2,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2008-08-26 16:23:28.180,usp000gfm5,USGS+ISC,4.3,mb,USGS,usp000gfm6,USGS+ISC,4.2,mb,USGS,14.6,35.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-09-02 21:11:40.620,usp000gg8z,USGS+ISC,4.0,mb,USGS,isc15154903,ISC,4.0,mb,ISC:IDC,11.26,14.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2008-10-06 08:45:05.540,usp000gjgw,USGS+ISC,4.7,mb,USGS,usp000gjgx,USGS+ISC,5.0,mb,USGS,5.23,3.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-10-06 10:08:04.940,isc12066126,ISC,3.4,mb,ISC:IDC,isc12066127,ISC,4.1,mb,ISC:ISC,42.66,10.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2008-10-06 10:17:11.030,usp000gjhh,USGS+ISC,5.1,mb,USGS,isc12066130,ISC,4.2,mb,ISC:IDC,52.08,24.8,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2008-11-24 21:48:40.480,usp000gpcn,USGS+ISC,4.1,mb,USGS,usp000gpcp,USGS+ISC,4.0,mb,USGS,45.2,5.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-11-25 21:50:49.240,usp000gpep,USGS+ISC,4.5,mb,USGS,usp000gpeq,USGS+ISC,4.2,mb,USGS,39.34,18.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2008-12-11 12:31:05.420,usp000gqcx,USGS+ISC,5.0,mb,USGS,usp000gqcy,USGS+ISC,4.7,mb,USGS,29.03,19.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2009-03-23 22:36:05.750,isc12635423,ISC,3.4,mb,ISC:IDC,isc12635424,ISC,3.3,mb,ISC:IDC,46.82,31.7,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2009-04-02 22:56:53.340,isc16152292,ISC,3.7,mb,ISC:IDC,isc12934281,ISC,3.7,mb,ISC:IDC,57.52,12.5,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2009-04-19 02:43:05.710,isc12935709,ISC,3.7,mb,ISC:ISC,isc16153018,ISC,4.1,mb,ISC:ISC,40.91,20.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2010-07-29 12:10:05.780,usp000hh3r,USGS+ISC,4.7,mb,USGS,isc17179274,ISC,4.2,mb,ISC:ISC,24.33,8.3,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2011-04-28 11:17:55.540,isc16505562,ISC,3.7,mb,ISC:ISC,usp000j0qg,USGS+ISC,4.2,mb,USGS,38.37,33.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2011-10-29 00:43:39.200,isc17539975,ISC,3.4,mb,ISC:ISC,usp000ja25,USGS+ISC,3.5,ml,USGS,15.74,31.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2012-10-03 10:04:35.710,isc601837238,ISC,3.9,mb,ISC:ISC,usp000jtfn,USGS,4.1,mb,USGS,14.94,125.1,False,False,kept,kept,farther than 50 km: not eligible
+2013-02-24 00:57:20.340,isc602550505,ISC,3.5,mb,ISC:ISC,usc000fcdj,USGS,3.6,mb,USGS,9.87,118.3,False,False,kept,kept,farther than 50 km: not eligible
+2013-05-02 00:30:10.060,usp000k0hs,USGS+ISC,4.2,mb,USGS,usp000k0ht,USGS+ISC,4.3,mb,USGS,31.64,24.3,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2013-05-15 11:06:46.990,isc606942498,ISC,3.5,mb,ISC:IDC,isc606942501,ISC,3.4,mb,ISC:IDC,41.9,25.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2013-11-11 20:24:53.700,isc607272310,ISC,2.0,ML,ISC:NDI,isc607272307,ISC,2.6,ML,ISC:NDI,14.4,14.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2013-11-11 20:39:43.600,isc607272313,ISC,2.0,ML,ISC:NDI,isc607272316,ISC,1.8,ML,ISC:NDI,40.5,6.5,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2014-05-04 02:05:39.510,isc604754174,ISC,3.7,mb,ISC:IDC,usb000q8wr,USGS+ISC,4.4,mb,USGS,49.63,25.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2014-05-19 09:12:34.320,isc606916640,ISC,3.6,mb,ISC:ISC,isc606916643,ISC,3.7,mb,ISC:ISC,12.38,9.8,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:15:12.250,isc607260009,ISC,5.8,mb,ISC:IDC,us20002bi4,USGS+ISC,6.1,mb,USGS,10.66,101.1,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 06:17:59.500,isc607260013,ISC,5.3,mb,ISC:ISC,us20002bi0,USGS+ISC,5.6,mb,USGS,11.37,12.1,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:20:20.010,isc611682261,ISC,4.9,mb,ISC:IDC,us20002bi6,USGS+ISC,5.4,mb,USGS,20.33,21.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:22:03.190,us20002bhs,USGS+ISC,5.1,mb,USGS,isc607260024,ISC,4.9,mb,ISC:ISC,11.16,12.3,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:22:03.190,us20002bhs,USGS+ISC,5.1,mb,USGS,iscgem607260025,USGS+ISC,5.26,mw,USGS,20.16,29.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 06:22:03.190,us20002bhs,USGS+ISC,5.1,mb,USGS,isc607260029,ISC,4.8,mb,ISC:IDC,56.98,17.7,True,False,kept,possible duplicate,"eligible, but the ISC row is linked to a closer partner"
+2015-04-25 06:22:14.350,isc607260024,ISC,4.9,mb,ISC:ISC,iscgem607260025,USGS+ISC,5.26,mw,USGS,9.0,39.4,True,False,possible duplicate,kept,"eligible, but the ISC row is linked to a closer partner"
+2015-04-25 06:22:14.350,isc607260024,ISC,4.9,mb,ISC:ISC,isc607260029,ISC,4.8,mb,ISC:IDC,45.82,28.9,True,False,possible duplicate,possible duplicate,"eligible, but the ISC row is linked to a closer partner"
+2015-04-25 06:22:23.350,iscgem607260025,USGS+ISC,5.26,mw,USGS,isc607260029,ISC,4.8,mb,ISC:IDC,36.82,13.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:23:00.170,isc607260029,ISC,4.8,mb,ISC:IDC,isc607260032,ISC,4.8,mb,ISC:ISC,29.67,8.3,True,False,possible duplicate,kept,"eligible, but the ISC row is linked to a closer partner"
+2015-04-25 06:25:34.630,isc607260033,ISC,4.6,mb,ISC:ISC,us20002bfk,USGS+ISC,5.0,mb,USGS,21.33,46.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:25:34.630,isc607260033,ISC,4.6,mb,ISC:ISC,isc607260039,ISC,4.5,mb,ISC:ISC,40.72,20.3,True,False,possible duplicate,kept,"eligible, but the ISC row is linked to a closer partner"
+2015-04-25 06:25:55.960,us20002bfk,USGS+ISC,5.0,mb,USGS,isc607260039,ISC,4.5,mb,ISC:ISC,19.39,59.6,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 06:30:50.940,isc607260045,ISC,4.0,mb,ISC:ISC,isc607260048,ISC,3.9,mb,ISC:IDC,39.68,124.2,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 06:31:30.620,isc607260048,ISC,3.9,mb,ISC:IDC,isc607260051,ISC,4.4,mb,ISC:IDC,37.59,87.1,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 06:32:08.210,isc607260051,ISC,4.4,mb,ISC:IDC,isc607260054,ISC,4.2,mb,ISC:IDC,25.42,147.6,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 06:32:33.630,isc607260054,ISC,4.2,mb,ISC:IDC,us20002bfx,USGS+ISC,4.6,mb,USGS,15.24,63.1,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 06:37:29.420,isc607208678,ISC,4.0,mb,ISC:IDC,us2000292w,USGS+ISC,5.1,mb,USGS,30.33,41.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:37:59.750,us2000292w,USGS+ISC,5.1,mb,USGS,isc607260063,ISC,4.9,mb,ISC:ISC,43.95,33.7,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 06:44:39.700,us20002bim,USGS+ISC,4.6,mb,USGS,us2000292y,USGS+ISC,6.6,mww,USGS,41.66,93.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 06:56:02.020,isc607208680,ISC,4.3,mb,ISC:ISC,us20002934,USGS+ISC,5.5,mb,USGS,31.51,82.0,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 07:02:59.160,isc607260073,ISC,4.0,mb,ISC:IDC,us20002bhp,USGS+ISC,4.4,mb,USGS,10.19,64.0,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 07:02:59.160,isc607260073,ISC,4.0,mb,ISC:IDC,isc607260079,ISC,4.0,mb,ISC:ISC,19.98,66.8,False,False,kept,possible duplicate,farther than 50 km: not eligible
+2015-04-25 07:02:59.160,isc607260073,ISC,4.0,mb,ISC:IDC,us20002bg3,USGS+ISC,4.4,mb,USGS,51.92,92.1,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 07:03:09.350,us20002bhp,USGS+ISC,4.4,mb,USGS,isc607260079,ISC,4.0,mb,ISC:ISC,9.79,9.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 07:03:09.350,us20002bhp,USGS+ISC,4.4,mb,USGS,us20002bg3,USGS+ISC,4.4,mb,USGS,41.73,132.8,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 07:03:19.140,isc607260079,ISC,4.0,mb,ISC:ISC,us20002bg3,USGS+ISC,4.4,mb,USGS,31.94,128.9,False,False,possible duplicate,kept,farther than 50 km: not eligible
+2015-04-25 07:05:00.930,us20002bhk,USGS+ISC,4.2,mb,USGS,us20002bg2,USGS+ISC,4.3,mb,USGS,27.05,20.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 07:16:39.000,isc607212523,ISC,3.9,mb,ISC:ISC,us2000293d,USGS+ISC,4.7,mb,USGS,16.66,90.8,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 07:22:02.410,isc607260089,ISC,3.5,mb,ISC:ISC,isc607260092,ISC,3.8,mb,ISC:ISC,31.33,77.6,False,False,possible duplicate,kept,farther than 50 km: not eligible
+2015-04-25 07:22:02.410,isc607260089,ISC,3.5,mb,ISC:ISC,us20002bf5,USGS+ISC,4.2,mb,USGS,53.33,19.9,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 07:22:33.740,isc607260092,ISC,3.8,mb,ISC:ISC,us20002bf5,USGS+ISC,4.2,mb,USGS,22.0,60.2,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 07:22:55.740,us20002bf5,USGS+ISC,4.2,mb,USGS,us20002bg5,USGS+ISC,4.4,mb,USGS,42.37,8.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 07:30:12.610,isc607260100,ISC,3.8,mb,ISC:ISC,isc607260103,ISC,4.0,mb,ISC:ISC,18.19,23.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 07:33:29.390,isc607260104,ISC,3.7,mb,ISC:IDC,us20002bf8,USGS+ISC,4.3,mb,USGS,19.0,36.1,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 07:34:55.190,us20002bic,USGS+ISC,4.3,mb,USGS,isc607260111,ISC,3.8,mb,ISC:ISC,59.9,33.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 07:39:02.410,isc607212524,ISC,3.7,mb,ISC:IDC,isc607260114,ISC,3.6,mb,ISC:IDC,20.25,112.5,False,False,possible duplicate,kept,farther than 50 km: not eligible
+2015-04-25 07:39:02.410,isc607212524,ISC,3.7,mb,ISC:IDC,us2000293l,USGS+ISC,4.5,mb,USGS,31.55,10.2,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 07:39:02.410,isc607212524,ISC,3.7,mb,ISC:IDC,isc607260120,ISC,4.4,mb,ISC:ISC,59.67,26.2,True,False,possible duplicate,possible duplicate,"eligible, but the ISC row is linked to a closer partner"
+2015-04-25 07:39:22.660,isc607260114,ISC,3.6,mb,ISC:IDC,us2000293l,USGS+ISC,4.5,mb,USGS,11.3,113.1,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 07:39:22.660,isc607260114,ISC,3.6,mb,ISC:IDC,isc607260120,ISC,4.4,mb,ISC:ISC,39.42,86.8,False,False,kept,possible duplicate,farther than 50 km: not eligible
+2015-04-25 07:39:33.960,us2000293l,USGS+ISC,4.5,mb,USGS,isc607260120,ISC,4.4,mb,ISC:ISC,28.12,26.5,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 07:42:15.370,isc607260121,ISC,3.8,mb,ISC:ISC,isc607260124,ISC,3.8,mb,ISC:ISC,36.78,28.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 08:20:12.350,us20002944,USGS+ISC,4.7,mb,USGS,us20002bfd,USGS+ISC,4.9,mb,USGS,37.15,68.6,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 08:45:28.510,isc607260134,ISC,3.9,mb,ISC:ISC,isc607260137,ISC,4.0,mb,ISC:ISC,51.65,56.9,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 08:48:25.250,isc607211768,ISC,3.5,mb,ISC:ISC,us2000294a,USGS+ISC,4.4,mb,USGS,44.2,28.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 09:33:21.390,isc607260147,ISC,4.3,mb,ISC:ISC,isc608453717,ISC,4.6,Ml,ISC:DMN,49.01,48.2,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 10:09:36.800,isc607260156,ISC,3.5,mb,ISC:IDC,us20002bfp,USGS+ISC,4.2,mb,USGS,56.32,148.8,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 10:22:38.790,isc607260161,ISC,3.6,mb,ISC:ISC,us2000294u,USGS+ISC,4.4,mb,USGS,38.56,127.4,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 10:40:13.330,us20002bgn,USGS+ISC,4.1,mb,USGS,us2000294x,USGS+ISC,4.8,mb,USGS,22.22,18.7,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 10:52:00.490,us20002bfs,USGS+ISC,4.0,mb,USGS,isc607211780,ISC,3.7,mb,ISC:IDC,39.89,47.9,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 12:00:37.900,isc607260189,ISC,3.4,mb,ISC:ISC,us2000295a,USGS+ISC,4.2,mb,USGS,34.23,64.7,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 12:17:10.300,isc607210518,ISC,3.8,mb,ISC:ISC,us2000295f,USGS+ISC,4.5,mb,USGS,44.96,62.6,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 13:19:25.400,isc607260203,ISC,3.3,mb,ISC:IDC,isc607260206,ISC,3.4,mb,ISC:IDC,33.1,43.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 13:29:31.610,us2000298a,USGS+ISC,4.3,mb,USGS,us2000295v,USGS+ISC,4.6,mb,USGS,56.42,79.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-04-25 13:59:29.040,isc607260214,ISC,3.5,mb,ISC:ISC,isc607260217,ISC,3.6,mb,ISC:ISC,34.72,50.5,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 16:24:02.670,isc607260233,ISC,3.7,mb,ISC:ISC,isc607260236,ISC,3.7,mb,ISC:IDC,19.69,4.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-25 16:27:04.350,isc607211026,ISC,3.8,mb,ISC:ISC,us20002970,USGS+ISC,4.9,mb,USGS,18.65,52.8,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 18:50:03.950,isc607260256,ISC,3.2,mb,ISC:IDC,isc607260260,ISC,3.7,mb,ISC:IDC,30.58,88.2,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-25 23:15:22.520,isc607211041,ISC,3.7,mb,ISC:IDC,us2000299v,USGS+ISC,5.1,mww,USGS,52.93,68.5,False,False,kept,kept,farther than 50 km: not eligible
+2015-04-26 06:03:00.560,isc607213081,ISC,3.7,mb,ISC:ISC,isc607213084,ISC,3.9,mb,ISC:ISC,34.27,10.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-26 08:10:23.270,isc607260346,ISC,3.5,mb,ISC:IDC,us20002bsh,USGS+ISC,4.3,mb,USGS,14.07,20.9,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-26 08:50:07.530,isc607260358,ISC,3.8,mb,ISC:IDC,isc607260361,ISC,3.7,mb,ISC:ISC,30.95,12.7,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-26 12:33:50.450,isc607213123,ISC,3.6,mb,ISC:ISC,us20002bt2,USGS+ISC,4.0,mb,USGS,50.86,19.1,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-04-27 18:12:41.630,isc607260500,ISC,3.7,mb,ISC:ISC,isc607260501,ISC,3.5,mb,ISC:IDC,59.91,16.4,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-04-29 17:16:14.460,us20002c9q,USGS+ISC,4.1,mb,USGS,us20002a8d,USGS+ISC,4.4,mb,USGS,19.01,103.7,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-05-12 07:16:43.090,isc607234487,ISC,4.4,mb,ISC:ISC,us20002ek0,USGS+ISC,5.5,mb,USGS,37.55,31.6,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-05-12 07:22:15.290,us10002bg0,USGS+ISC,4.8,mb,USGS,isc607634687,ISC,4.8,mb,ISC:ISC,14.84,29.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2015-05-12 07:32:28.510,isc607634690,ISC,3.8,mb,ISC:ISC,us10002bf6,USGS+ISC,4.1,mb,USGS,41.25,15.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-05-12 07:47:46.020,us10002bg4,USGS+ISC,4.9,mb,USGS,isc607281903,ISC,4.4,mb,ISC:ISC,48.39,32.7,True,False,kept,possible duplicate,"eligible, but the ISC row is linked to a closer partner"
+2015-05-12 07:48:34.410,isc607281903,ISC,4.4,mb,ISC:ISC,us10002bh3,USGS+ISC,4.9,mb,USGS,17.22,6.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-05-12 08:01:00.300,isc607634700,ISC,3.6,mb,ISC:ISC,isc607634703,ISC,3.6,mb,ISC:ISC,39.5,26.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-05-12 08:05:23.610,us10002bfb,USGS+ISC,4.2,mb,USGS,us20002ekk,USGS+ISC,5.0,mb,USGS,44.03,9.3,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-05-12 08:20:19.840,isc607234494,ISC,3.7,mb,ISC:ISC,us20002ekr,USGS+ISC,5.2,mb,USGS,51.12,76.5,False,False,kept,kept,farther than 50 km: not eligible
+2015-05-12 08:51:32.500,us10002bfg,USGS+ISC,4.3,mb,USGS,us10002bfh,USGS+ISC,4.0,mb,USGS,57.79,41.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-05-12 09:55:57.000,isc607634735,ISC,3.5,mb,ISC:ISC,isc607634738,ISC,3.6,mb,ISC:IDC,46.32,14.6,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-05-12 10:41:31.320,us10002bg8,USGS+ISC,4.5,mb,USGS,us10002bfs,USGS+ISC,4.0,mb,USGS,51.01,22.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-05-14 03:07:10.600,isc607250529,ISC,3.9,mb,ISC:ISC,us100028wa,USGS+ISC,4.4,mb,USGS,28.17,21.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-05-27 07:30:41.910,us10002cpp,USGS,4.0,mb,USGS,isc607266543,ISC,4.0,mb,ISC:ISC,1.87,100.8,False,False,kept,possible duplicate,farther than 50 km: not eligible
+2015-05-27 07:30:41.910,us10002cpp,USGS,4.0,mb,USGS,us10002cg5,USGS+ISC,4.4,mb,USGS,19.03,97.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2015-05-27 07:30:43.780,isc607266543,ISC,4.0,mb,ISC:ISC,us10002cg5,USGS+ISC,4.4,mb,USGS,17.16,4.5,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-05-31 22:50:16.990,isc607636032,ISC,3.8,mb,ISC:IDC,isc607636035,ISC,3.9,mb,ISC:IDC,34.01,10.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-06-20 12:22:34.170,isc607306985,ISC,3.7,mb,ISC:ISC,us10002khh,USGS+ISC,4.7,mb,USGS,31.41,7.6,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-07-25 08:47:14.580,isc607643819,ISC,3.8,mb,ISC:ISC,isc607673562,ISC,4.0,mb,ISC:ISC,33.17,3.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2015-11-29 02:47:38.700,isc608126721,ISC,3.7,mb,ISC:ISC,us100041zf,USGS,4.1,mb,USGS,14.12,123.2,False,False,kept,kept,farther than 50 km: not eligible
+2016-04-04 04:31:26.640,us20005eeq,USGS+ISC,4.2,mb,USGS,isc608812106,ISC,3.8,mb,ISC:ISC,47.35,9.3,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2016-08-11 01:00:55.900,isc609303140,ISC,3.6,mb,ISC:ISC,us10006e2z,USGS+ISC,4.7,mb,USGS,10.0,31.1,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2017-11-18 00:15:26.660,isc617444242,ISC,3.5,mb,ISC:ISC,isc617444245,ISC,3.6,mb,ISC:ISC,55.23,20.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2018-03-13 03:07:11.980,isc617449319,ISC,3.5,mb,ISC:IDC,isc617449322,ISC,3.7,mb,ISC:ISC,45.57,93.8,False,False,kept,kept,farther than 50 km: not eligible
+2018-08-01 15:45:32.900,us1000g478,USGS+ISC,4.3,mb,USGS,us2000gj0i,USGS+ISC,5.2,mww,USGS,50.64,29.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2018-11-09 22:27:08.630,isc614299327,ISC,3.7,mb,ISC:ISC,isc617459734,ISC,4.0,mb,ISC:ISC,17.33,33.8,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2019-01-06 23:10:42.200,us2000j0y0,USGS+ISC,4.3,mb,USGS,isc617462998,ISC,3.6,mb,ISC:ISC,37.9,8.5,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2019-12-31 00:52:55.170,us70006ss4,USGS+ISC,4.2,mb,USGS,isc617439525,ISC,3.6,mb,ISC:ISC,37.23,36.2,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2020-07-06 17:52:08.060,isc618684792,ISC,3.2,mb,ISC:IDC,isc618684795,ISC,3.5,mb,ISC:ISC,37.07,23.8,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2020-07-22 20:13:48.618,us6000b5y0,USGS+ISC,4.2,mb,USGS,us6000b5xr,USGS+ISC,5.0,mb,USGS,56.11,8.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2020-07-22 23:51:30.370,isc618709347,ISC,3.8,mb,ISC:ISC,isc618709344,ISC,3.3,mb,ISC:IDC,49.6,20.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2021-01-17 19:51:20.720,isc619721174,ISC,3.8,mb,ISC:ISC,isc619795242,ISC,3.9,mb,ISC:ISC,59.05,17.9,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2021-05-19 02:31:37.220,isc620465273,ISC,3.7,mb,ISC:ISC,isc620465276,ISC,3.7,mb,ISC:ISC,53.56,6.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2021-10-07 19:45:11.500,isc626338941,ISC,2.3,ML,ISC:NDI,isc626338944,ISC,2.1,ML,ISC:NDI,13.4,11.2,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2022-01-06 18:28:38.660,isc621661764,ISC,3.6,mb,ISC:IDC,us7000g9pj,USGS+ISC,4.4,mb,USGS,34.82,85.8,False,False,kept,kept,farther than 50 km: not eligible
+2022-01-17 22:59:25.050,us7000gcr6,USGS+ISC,5.1,mb,USGS,isc621831557,ISC,4.7,mb,ISC:IDC,16.65,28.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2022-01-20 08:07:56.600,isc626680204,ISC,1.0,ML,ISC:NDI,isc626680207,ISC,1.7,ML,ISC:NDI,29.2,25.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2022-03-15 20:06:29.800,isc636545114,ISC,1.8,ML,ISC:NDI,isc636545117,ISC,2.2,ML,ISC:NDI,18.7,7.8,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2022-03-16 21:22:03.580,isc622257154,ISC,3.6,mb,ISC:ISC,isc622257157,ISC,3.6,mb,ISC:ISC,25.68,9.3,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2022-12-23 01:30:55.904,us7000j29m,USGS+ISC,4.2,mb,USGS,us7000j29h,USGS+ISC,4.5,mb,USGS,25.11,17.0,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2023-01-13 23:47:16.600,isc636889823,ISC,2.4,ML,ISC:NDI,isc636889826,ISC,3.0,ML,ISC:NDI,25.7,0.8,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2023-10-03 10:49:31.200,isc643919693,ISC,2.8,ML,ISC:NDI,isc643919696,ISC,2.8,ML,ISC:NDI,60.0,19.8,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2023-11-03 18:25:31.460,isc642641750,ISC,2.8,ML,ISC:NDI,isc644417095,ISC,2.7,ML,ISC:NDI,48.04,89.7,False,False,kept,kept,farther than 50 km: not eligible
+2024-04-13 05:44:05.537,us7000mbuu,USGS+ISC,4.4,mb,USGS,us7000mbuv,USGS+ISC,5.5,mww,USGS,34.06,26.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2024-06-03 18:53:48.588,us7000mriv,USGS+ISC,4.2,mb,USGS,us7000mq3u,USGS+ISC,4.6,mb,USGS,17.44,12.2,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2024-06-23 12:51:56.490,isc641632524,ISC,3.0,mb,ISC:IDC,isc641632527,ISC,2.9,mb,ISC:IDC,27.05,10.9,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2024-11-04 09:04:34.300,isc644584370,ISC,4.0,Ml,ISC:DMN,isc644584367,ISC,4.0,Ml,ISC:DMN,0.1,33.4,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2024-12-07 18:00:07.840,isc642632531,ISC,3.4,mb,ISC:IDC,us7000nwx0,USGS+ISC,4.4,mb,USGS,16.14,35.1,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 01:10:54.880,us6000pks6,USGS+ISC,5.2,mb,USGS,isc642747038,ISC,4.6,mb,ISC:IDC,36.94,23.8,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 01:20:47.587,us6000pkq7,USGS+ISC,4.5,mb,USGS,isc642747045,ISC,4.2,mb,ISC:IDC,18.49,34.4,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 01:20:47.587,us6000pkq7,USGS+ISC,4.5,mb,USGS,isc642747048,ISC,4.1,mb,ISC:IDC,28.04,54.4,False,False,kept,kept,farther than 50 km: not eligible
+2025-01-07 01:21:06.080,isc642747045,ISC,4.2,mb,ISC:IDC,isc642747048,ISC,4.1,mb,ISC:IDC,9.55,20.0,True,False,possible duplicate,kept,"eligible, but the ISC row is linked to a closer partner"
+2025-01-07 01:22:42.984,us6000pksa,USGS+ISC,4.2,mb,USGS,us6000pkqm,USGS+ISC,4.3,mb,USGS,40.2,24.8,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2025-01-07 01:28:54.800,isc642747053,ISC,3.9,mb,ISC:IDC,isc642747056,ISC,3.8,mb,ISC:IDC,51.48,15.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 01:29:46.280,isc642747056,ISC,3.8,mb,ISC:IDC,isc642747059,ISC,3.8,mb,ISC:IDC,47.48,49.4,True,False,possible duplicate,possible duplicate,"eligible, but the ISC row is linked to a closer partner"
+2025-01-07 01:31:59.676,us6000piap,USGS+ISC,4.9,mb,USGS,isc642747062,ISC,4.0,mb,ISC:IDC,55.65,53.6,False,False,kept,kept,farther than 50 km: not eligible
+2025-01-07 01:35:02.357,us6000pkqp,USGS+ISC,4.2,mb,USGS,isc642747066,ISC,4.1,mb,ISC:IDC,13.17,24.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 01:37:05.460,isc646814223,ISC,3.6,mb,ISC:IDC,us6000piar,USGS+ISC,5.0,mb,USGS,8.19,17.7,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 01:52:25.690,isc642747071,ISC,3.5,mb,ISC:IDC,isc642747074,ISC,3.7,mb,ISC:IDC,27.48,45.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 02:27:26.572,us6000pibp,USGS+ISC,4.0,mb,USGS,us6000pkrz,USGS+ISC,4.5,mb,USGS,11.82,5.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2025-01-07 03:15:58.180,isc642747096,ISC,3.7,mb,ISC:IDC,isc642747099,ISC,3.8,mb,ISC:IDC,42.52,38.6,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-01-07 03:57:15.740,isc642747109,ISC,3.4,mb,ISC:IDC,us6000pkq2,USGS+ISC,4.2,mb,USGS,43.88,53.7,False,False,kept,kept,farther than 50 km: not eligible
+2025-01-07 04:58:52.838,us6000pkqb,USGS+ISC,4.1,mb,USGS,us6000pkqa,USGS+ISC,4.1,mb,USGS,39.1,48.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2025-01-07 14:22:12.550,isc642747186,ISC,3.2,mb,ISC:IDC,isc642747189,ISC,3.3,mb,ISC:IDC,33.5,116.5,False,False,kept,kept,farther than 50 km: not eligible
+2025-01-08 11:18:20.110,isc642750238,ISC,3.5,mb,ISC:IDC,isc642750241,ISC,3.7,mb,ISC:IDC,11.69,23.5,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-01-13 12:57:37.995,us6000pjp9,USGS+ISC,5.0,mb,USGS,us6000pjpb,USGS+ISC,5.1,mb,USGS,44.26,12.8,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2025-03-08 08:50:17.920,isc642972867,ISC,4.9,mb,ISC:IDC,us6000pxlv,USGS+ISC,5.0,mww,USGS,0.03,13.9,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-03-13 21:20:05.314,us6000pyp3,USGS+ISC,5.1,mww,USGS,isc643023920,ISC,5.0,mb,ISC:IDC,0.78,7.4,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2025-05-11 21:11:21.150,isc643267185,ISC,5.5,Mw,ISC:AUST,us7000pyq7,USGS+ISC,5.5,mww,USGS,0.91,28.5,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-06-01 16:46:12.880,isc644515037,ISC,3.7,mb,ISC:IDC,isc644515040,ISC,3.7,mb,ISC:IDC,51.5,13.8,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2025-10-15 08:13:21.500,isc644645966,ISC,3.6,mb,ISC:IDC,isc644645969,ISC,3.8,mb,ISC:IDC,31.29,3.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2025-12-14 07:09:26.120,isc645014694,ISC,3.7,mb,ISC:IDC,us7000rn98,USGS+ISC,4.3,mb,USGS,18.85,64.3,False,False,kept,kept,farther than 50 km: not eligible
+2026-01-04 22:47:39.427,us7000rmhd,USGS+ISC,5.2,mb,USGS,us7000rmhe,USGS,4.9,mww,USGS,12.8,9.9,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2026-02-07 13:04:35.600,isc645224068,ISC,3.9,mb,ISC:IDC,us6000s757,USGS+ISC,4.6,mb,USGS,48.61,7.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-02-28 19:55:23.400,isc645391652,ISC,3.4,mb,ISC:IDC,us7000s13v,USGS+ISC,4.4,mb,USGS,32.5,12.9,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-06-21 00:52:54.610,us6000t8gi,USGS+ISC,4.3,mb,USGS,us6000t8gh,USGS+ISC,4.3,mb,USGS,26.18,9.1,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
+2026-08-26 02:52:10.000,us7000tbwb,USGS,5.2,ms_vx,USGS,isc646238809,ISC,5.7,Mw,ISC:GFZ,35.88,16.6,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2026-10-22 15:57:41.910,isc646948401,ISC,3.9,mb,ISC:IDC,us6000u44z,USGS+ISC,4.3,mb,USGS,13.26,41.6,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-10-22 16:08:26.420,isc646948408,ISC,3.7,mb,ISC:IDC,isc646948412,ISC,3.9,mb,ISC:IDC,44.33,11.1,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-10-22 16:17:05.140,isc646948414,ISC,3.8,mb,ISC:IDC,us7000tud3,USGS+ISC,4.5,mb,USGS,4.19,48.6,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-10-22 16:43:46.590,isc646948423,ISC,3.5,mb,ISC:IDC,isc646738700,ISC,3.5,mb,ISC:IDC,19.57,6.0,True,False,kept,possible duplicate,"eligible, but the ISC row is linked to a closer partner"
+2026-10-22 16:44:06.160,isc646738700,ISC,3.5,mb,ISC:IDC,us6000u455,USGS+ISC,4.6,mb,USGS,54.52,19.0,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-10-22 16:50:16.759,us6000u458,USGS+ISC,4.5,mb,USGS,isc646948429,ISC,4.0,mb,ISC:IDC,45.84,5.0,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2026-10-22 17:04:02.410,isc646948433,ISC,3.4,mb,ISC:IDC,isc646948436,ISC,3.4,mb,ISC:IDC,40.5,24.7,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2026-10-22 17:22:20.570,isc646948437,ISC,3.6,mb,ISC:IDC,isc646948440,ISC,3.7,mb,ISC:IDC,57.74,56.1,False,False,kept,kept,farther than 50 km: not eligible
+2026-10-22 19:05:31.100,isc646948453,ISC,3.9,mb,ISC:IDC,isc646948456,ISC,3.9,mb,ISC:IDC,25.04,20.1,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2026-10-25 11:25:57.039,us6000u4ty,USGS+ISC,5.9,mww,USGS,isc646758360,ISC,6.0,Mw,ISC:AUST,0.88,10.8,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2026-10-25 11:30:19.370,isc646953562,ISC,4.3,mb,ISC:IDC,isc646953565,ISC,4.3,mb,ISC:IDC,39.35,8.8,True,True,kept,possible duplicate,pair meets the rule; one row recorded as duplicate of the other
+2026-10-25 11:58:22.890,isc646953571,ISC,3.5,mb,ISC:IDC,isc646953574,ISC,3.9,mb,ISC:IDC,40.4,2.3,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-10-25 12:01:41.540,isc646953575,ISC,3.5,mb,ISC:IDC,isc646953578,ISC,3.8,mb,ISC:IDC,46.34,40.4,True,True,possible duplicate,kept,pair meets the rule; one row recorded as duplicate of the other
+2026-10-28 21:46:15.958,us7000ttu9,USGS+ISC,4.2,mb,USGS,us7000twlg,USGS+ISC,4.4,mb,USGS,20.44,36.4,False,False,kept,kept,both from USGS (listed separately by USGS): not eligible
