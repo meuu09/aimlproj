@@ -24,6 +24,32 @@ On Windows, use `py -3.12 -m venv .venv` and `.venv\Scripts\python` in place of 
 
 Run a single script as a module from the repository root, for example `python -m analysis.kishtwar_cluster --catalog combined`.
 
+## Regions
+
+A study region is one JSON file in `regions/<name>.json`; choose it with `HIM_REGION=<name>` (default `himachal`).
+Data go to `data/<name>/` and results to `results/<name>/`, so regions never overwrite each other. The file sets the
+download rectangle, areas to cut, minimum magnitude, catalog dates, the depth bounds of the "intermediate" class, the
+trusted ISC depth agencies, the preferred magnitude sources and map labels (see the docstring of `region.py`).
+
+```bash
+HIM_REGION=himalaya .venv/bin/python -m fetch.fetch_usgs_catalog        # splits by year above 20,000 events
+HIM_REGION=himalaya .venv/bin/python -m fetch.fetch_isc_bulletin        # one request per year
+HIM_REGION=himalaya .venv/bin/python -m fetch.fetch_depth_type          # --shard=K/4 runs it in parallel, then --merge
+HIM_REGION=himalaya .venv/bin/python -m catalog.build_combined_catalog
+HIM_REGION=himalaya .venv/bin/python run_all.py                         # everything else
+```
+
+For a region other than `himachal`, `run_all.py` first derives the settings from that region's own catalogs
+(`analysis.tune_parameters`: Mc, start year, DBSCAN radius, with the rule and evidence in `params.json`), then defines
+the clusters with DBSCAN (`analysis.define_clusters`) and analyses each one (`analysis.cluster_summaries`). No cluster
+is drawn by hand. Adding another region, for example Japan, needs only a new JSON file; the points to decide are the
+rectangle, the minimum magnitude (a large region needs a higher one), the depth bounds of the intermediate class and the
+trusted agencies (for Japan, JMA).
+
+Results for the whole Himalaya are summarised in `results/himalaya/RESULTS.md`. There the migration search takes about
+10 minutes. `analysis.cluster_bvalues` gives b against cutoff per cluster and pooled; `analysis.paper_polygon_check`
+compares the DBSCAN clusters with the paper's hand-drawn polygons (validation only).
+
 ## Layout
 
 | Folder | Contents |
