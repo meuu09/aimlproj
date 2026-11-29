@@ -1,0 +1,32 @@
+run_all.py  started 2026-11-29 13:31:17
+          ok     1.0s  -m fetch.fetch_isc_bulletin --parse-only
+          ok     1.9s  -m catalog.build_combined_catalog
+          ok     1.3s  -m analysis.tune_parameters
+          ok     1.6s  -m analysis.define_clusters
+          ok     2.0s  -m catalog.catalog_qc
+          ok     8.4s  -m robustness.mc_through_time
+          ok     0.4s  -m fetch.fetch_focal_mechanisms --parse-only
+          ok     2.6s  -m analysis.him_ides_himachal
+          ok     2.6s  -m analysis.depth_clusters
+          ok     2.9s  -m analysis.him_ides_himachal --include-fixed
+          ok     3.2s  -m analysis.depth_clusters --include-fixed
+          ok     3.0s  -m analysis.him_ides_himachal --catalog combined
+          ok     3.1s  -m analysis.depth_clusters --catalog combined
+          ok     3.1s  -m analysis.him_ides_himachal --catalog combined --include-fixed
+          ok    11.6s  -m analysis.depth_clusters --catalog combined --include-fixed
+          ok     2.8s  -m analysis.him_ides_himachal --catalog combined --drop-duplicates
+          ok     2.8s  -m analysis.depth_clusters --catalog combined --drop-duplicates
+          ok     2.9s  -m analysis.him_ides_himachal --catalog combined --drop-duplicates --include-fixed
+          ok     8.4s  -m analysis.depth_clusters --catalog combined --drop-duplicates --include-fixed
+          ok     8.2s  -m analysis.temporal_summary
+          ok   601.6s  -m analysis.migration_search
+          ok     2.7s  -m analysis.clustering_checks
+          ok     2.3s  -m robustness.bvalue_robustness
+          ok    45.0s  -m robustness.cluster_robustness_per_cluster
+          ok     1.6s  -m robustness.depth_sensitivity
+          ok     2.2s  -m analysis.cluster_summaries
+          ok     1.2s  -m analysis.cluster_bvalues
+          ok     0.4s  -m analysis.paper_polygon_check
+          ok     2.4s  -m pytest -q tests
+          ok     0.2s  -m tools.write_manifest
+finished: 30 ok, 0 failed or skipped
